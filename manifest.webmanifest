@@ -1,0 +1,14 @@
+{
+  "name": "Yantrika: All about Mechanical Engineering",
+  "short_name": "Yantrika",
+  "description": "Calculators, an English and Hindi glossary and a subject map for mechanical engineering students. Works offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#1b3a6b",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
