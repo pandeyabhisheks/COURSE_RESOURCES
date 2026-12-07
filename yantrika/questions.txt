@@ -1,0 +1,344 @@
+# ==============================================================
+#  YANTRIKA EXAM QUESTIONS  (यंत्रिका परीक्षा प्रश्न)
+# ==============================================================
+#  How to add your own questions (open this file in Notepad):
+#
+#  1. Copy any question block below (from "Q:" to "EXPLAIN:") and paste it
+#     at the end of a test. Change the text. Save the file.
+#  2. Write English first, then " | ", then Hindi. Hindi is optional.
+#  3. TYPE is MCQ (one right option), MSQ (one or more right options)
+#     or NAT (type a number). MARKS is 1 or 2.
+#  4. ANSWER:   MCQ ->  B        MSQ ->  A, C        NAT ->  40.5 to 41.0
+#  5. Negative marking is automatic, as in GATE: a wrong MCQ loses 1/3 of
+#     its marks. MSQ and NAT have no negative marks.
+#  6. A new test starts with a "TEST:" line, followed by "MINUTES:".
+#  7. Lines starting with # are notes and are ignored.
+#  8. Re-upload the site folder to Netlify (and GitHub) to publish changes.
+#
+#  If a question has a typo, the site skips it and tells you which line.
+# ==============================================================
+
+
+# ---------- Past GATE ME results used for comparison -------------
+# GATE-YEAR: year | General cutoff | OBC-NCL/EWS cutoff | SC/ST/PwD cutoff | AIR 1 marks | source note
+GATE-YEAR: 2026 | 25.2 | 22.6 | 16.7 | 96.67 | official (IIT Guwahati)
+GATE-YEAR: 2025 | 35.8 | 32.2 | 23.8 | 95.33 | cutoffs official; topper marks as reported
+GATE-YEAR: 2024 | 28.6 | 25.7 | 19.0 | 84.67 | official (IISc Bangalore)
+GATE-YEAR: 2023 | 28.4 | 25.5 | 18.9 | 90.67 | cutoffs official; topper marks as reported
+GATE-YEAR: 2022 | 28.1 | 25.2 | 18.7 | 90.05 | official (IIT Kharagpur)
+
+# RANK-BAND: year | marks from | marks to | rank from | rank to   (approximate, from coaching analyses)
+RANK-BAND: 2023 | 90 | 100 | 1 | 1
+RANK-BAND: 2023 | 80 | 90 | 2 | 12
+RANK-BAND: 2023 | 70 | 80 | 13 | 77
+RANK-BAND: 2023 | 60 | 70 | 78 | 452
+RANK-BAND: 2023 | 50 | 60 | 453 | 1571
+RANK-BAND: 2023 | 40 | 50 | 1572 | 3749
+RANK-BAND: 2023 | 30 | 40 | 3750 | 7662
+RANK-BAND: 2023 | 20 | 30 | 7663 | 11027
+RANK-BAND: 2022 | 90 | 100 | 1 | 1
+RANK-BAND: 2022 | 80 | 90 | 2 | 16
+RANK-BAND: 2022 | 70 | 80 | 17 | 191
+RANK-BAND: 2022 | 60 | 70 | 192 | 922
+RANK-BAND: 2022 | 50 | 60 | 923 | 2762
+RANK-BAND: 2022 | 40 | 50 | 2763 | 5827
+RANK-BAND: 2022 | 30 | 40 | 5828 | 10834
+RANK-BAND: 2022 | 20 | 30 | 10835 | 14922
+
+
+# ================================================================
+TEST: GATE ME Mock Test 1 | GATE ME मॉक टेस्ट 1
+MINUTES: 30
+ABOUT: 15 questions across the GATE Mechanical syllabus. | GATE मैकेनिकल पाठ्यक्रम से 15 प्रश्न।
+
+Q: A Carnot engine works between 800 K and 300 K. Its thermal efficiency is | एक कार्नो इंजन 800 K और 300 K के बीच कार्य करता है। इसकी ऊष्मीय दक्षता है
+SUBJECT: Thermodynamics | ऊष्मागतिकी
+TYPE: MCQ
+MARKS: 1
+A: 37.5%
+B: 62.5%
+C: 60.0%
+D: 72.5%
+ANSWER: B
+EXPLAIN: η = 1 − TL/TH = 1 − 300/800 = 0.625 = 62.5%. | η = 1 − TL/TH = 1 − 300/800 = 0.625 = 62.5%।
+
+Q: For fully developed laminar flow in a circular pipe, the Darcy friction factor f is | वृत्ताकार पाइप में पूर्ण विकसित स्तरीय (लैमिनर) प्रवाह के लिए डार्सी घर्षण गुणांक f है
+SUBJECT: Fluid Mechanics | द्रव यांत्रिकी
+TYPE: MCQ
+MARKS: 1
+A: 16/Re
+B: 32/Re
+C: 64/Re
+D: 0.316/Re^0.25
+ANSWER: C
+EXPLAIN: From the Hagen–Poiseuille equation, f = 64/Re. (16/Re is the Fanning factor; 0.316/Re^0.25 is Blasius for turbulent flow.) | हेगन–प्वाज़ुई समीकरण से f = 64/Re। (16/Re फैनिंग गुणांक है; 0.316/Re^0.25 विक्षुब्ध प्रवाह का ब्लासियस सूत्र है।)
+
+Q: A solid circular shaft of 50 mm diameter transmits a torque of 1 kN·m. The maximum shear stress in the shaft (in MPa) is ______ (round off to one decimal place) | 50 mm व्यास की ठोस वृत्ताकार शाफ़्ट 1 kN·m बल-आघूर्ण संचारित करती है। शाफ़्ट में अधिकतम अपरूपण प्रतिबल (MPa में) ______ है (एक दशमलव तक)
+SUBJECT: Strength of Materials | पदार्थों की सामर्थ्य
+TYPE: NAT
+MARKS: 2
+ANSWER: 40.5 to 41.0
+EXPLAIN: τ = 16T/(πd³) = 16 × 10⁶ N·mm / (π × 50³ mm³) = 40.7 MPa. | τ = 16T/(πd³) = 16 × 10⁶ N·mm / (π × 50³ mm³) = 40.7 MPa।
+
+Q: The total number of instantaneous centres of rotation in a mechanism with 6 links is | 6 कड़ियों वाली यंत्रावली में तात्क्षणिक घूर्णन केंद्रों की कुल संख्या है
+SUBJECT: Theory of Machines | मशीनों का सिद्धांत
+TYPE: MCQ
+MARKS: 1
+A: 6
+B: 12
+C: 15
+D: 30
+ANSWER: C
+EXPLAIN: N = n(n − 1)/2 = 6 × 5 / 2 = 15. | N = n(n − 1)/2 = 6 × 5 / 2 = 15।
+
+Q: An insulation of thermal conductivity 0.1 W/m·K is put on a pipe. The outside heat transfer coefficient is 10 W/m²·K. The critical radius of insulation is | एक पाइप पर 0.1 W/m·K ऊष्मा चालकता का ऊष्मारोधन लगाया गया है। बाहरी ऊष्मा अंतरण गुणांक 10 W/m²·K है। ऊष्मारोधन की क्रांतिक त्रिज्या है
+SUBJECT: Heat Transfer | ऊष्मा अंतरण
+TYPE: MCQ
+MARKS: 1
+A: 1 mm
+B: 10 mm
+C: 20 mm
+D: 100 mm
+ANSWER: B
+EXPLAIN: For a cylinder, r_c = k/h = 0.1/10 = 0.01 m = 10 mm. (For a sphere it would be 2k/h.) | बेलन के लिए r_c = k/h = 0.1/10 = 0.01 m = 10 mm। (गोले के लिए यह 2k/h होता।)
+
+Q: In Taylor's tool life equation VTⁿ = C, n = 0.25. If the cutting speed is doubled, the tool life becomes | टेलर के औज़ार जीवन समीकरण VTⁿ = C में n = 0.25 है। यदि कर्तन गति दोगुनी कर दी जाए, तो औज़ार जीवन हो जाएगा
+SUBJECT: Manufacturing | विनिर्माण
+TYPE: MCQ
+MARKS: 2
+A: one-half of the original | मूल का आधा
+B: one-fourth of the original | मूल का एक-चौथाई
+C: one-eighth of the original | मूल का आठवाँ भाग
+D: one-sixteenth of the original | मूल का सोलहवाँ भाग
+ANSWER: D
+EXPLAIN: T₂/T₁ = (V₁/V₂)^(1/n) = (1/2)⁴ = 1/16. | T₂/T₁ = (V₁/V₂)^(1/n) = (1/2)⁴ = 1/16।
+
+Q: Which of the following theories of failure are suitable for ductile materials? (one or more correct) | निम्न में से कौन-से विफलता सिद्धांत तन्य पदार्थों के लिए उपयुक्त हैं? (एक या अधिक सही)
+SUBJECT: Machine Design | मशीन डिज़ाइन
+TYPE: MSQ
+MARKS: 2
+A: Maximum principal stress theory (Rankine) | अधिकतम मुख्य प्रतिबल सिद्धांत (रैंकिन)
+B: Maximum shear stress theory (Tresca) | अधिकतम अपरूपण प्रतिबल सिद्धांत (ट्रेस्का)
+C: Maximum distortion energy theory (von Mises) | अधिकतम विरूपण ऊर्जा सिद्धांत (वॉन माइसेस)
+D: Maximum principal strain theory (St. Venant) | अधिकतम मुख्य विकृति सिद्धांत (सेंट वेनांट)
+ANSWER: B, C
+EXPLAIN: Ductile materials fail by yielding (shear), so Tresca and von Mises are used. Rankine suits brittle materials; St. Venant is rarely used in design. | तन्य पदार्थ अपरूपण से यील्ड होकर विफल होते हैं, इसलिए ट्रेस्का और वॉन माइसेस उपयोग होते हैं। रैंकिन भंगुर पदार्थों के लिए है; सेंट वेनांट डिज़ाइन में कम उपयोग होता है।
+
+Q: The eigenvalues of the matrix [[2, 1], [1, 2]] are | आव्यूह [[2, 1], [1, 2]] के आइगेन मान हैं
+SUBJECT: Engineering Mathematics | अभियांत्रिकी गणित
+TYPE: MCQ
+MARKS: 1
+A: 1 and 3 | 1 और 3
+B: 2 and 2 | 2 और 2
+C: 0 and 4 | 0 और 4
+D: −1 and 3 | −1 और 3
+ANSWER: A
+EXPLAIN: (2 − λ)² − 1 = 0 gives λ = 1, 3. Check: sum = trace = 4, product = determinant = 3. | (2 − λ)² − 1 = 0 से λ = 1, 3। जाँच: योग = ट्रेस = 4, गुणनफल = सारणिक = 3।
+
+Q: The value of the double integral ∫₀¹ ∫₀ˣ xy dy dx is ______ (round off to three decimal places) | द्वि-समाकल ∫₀¹ ∫₀ˣ xy dy dx का मान ______ है (तीन दशमलव तक)
+SUBJECT: Engineering Mathematics | अभियांत्रिकी गणित
+TYPE: NAT
+MARKS: 2
+ANSWER: 0.124 to 0.126
+EXPLAIN: Inner integral = x · x²/2 = x³/2. Then ∫₀¹ x³/2 dx = 1/8 = 0.125. | आंतरिक समाकल = x · x²/2 = x³/2। फिर ∫₀¹ x³/2 dx = 1/8 = 0.125।
+
+Q: Annual demand of an item is 10,000 units, ordering cost is ₹200 per order and holding cost is ₹10 per unit per year. The economic order quantity (in units) is ______ (round off to the nearest integer) | किसी वस्तु की वार्षिक माँग 10,000 इकाई, आदेश लागत ₹200 प्रति आदेश और धारण लागत ₹10 प्रति इकाई प्रति वर्ष है। आर्थिक आदेश मात्रा (इकाइयों में) ______ है (निकटतम पूर्णांक तक)
+SUBJECT: Industrial Engineering | औद्योगिक अभियांत्रिकी
+TYPE: NAT
+MARKS: 2
+ANSWER: 630 to 635
+EXPLAIN: EOQ = √(2DS/H) = √(2 × 10000 × 200 / 10) = √400000 ≈ 632 units. | EOQ = √(2DS/H) = √(2 × 10000 × 200 / 10) = √400000 ≈ 632 इकाई।
+
+Q: An air-standard Otto cycle has a compression ratio of 8. Taking γ = 1.4, its thermal efficiency (in %) is ______ (round off to one decimal place) | एक वायु-मानक ऑटो चक्र का संपीडन अनुपात 8 है। γ = 1.4 लेते हुए इसकी ऊष्मीय दक्षता (% में) ______ है (एक दशमलव तक)
+SUBJECT: Thermodynamics | ऊष्मागतिकी
+TYPE: NAT
+MARKS: 2
+ANSWER: 56.0 to 57.0
+EXPLAIN: η = 1 − 1/r^(γ−1) = 1 − 1/8^0.4 = 1 − 1/2.297 = 0.565 = 56.5%. | η = 1 − 1/r^(γ−1) = 1 − 1/8^0.4 = 1 − 1/2.297 = 0.565 = 56.5%।
+
+Q: A water jet of area 0.01 m² and velocity 20 m/s strikes a stationary flat plate held normal to the jet. Taking density 1000 kg/m³, the force on the plate (in N) is ______ | 0.01 m² क्षेत्रफल और 20 m/s वेग का जल-जेट जेट के लंबवत रखी स्थिर समतल प्लेट से टकराता है। घनत्व 1000 kg/m³ लेते हुए प्लेट पर बल (N में) ______ है
+SUBJECT: Fluid Mechanics | द्रव यांत्रिकी
+TYPE: NAT
+MARKS: 1
+ANSWER: 3990 to 4010
+EXPLAIN: F = ρAV² = 1000 × 0.01 × 20² = 4000 N. | F = ρAV² = 1000 × 0.01 × 20² = 4000 N।
+
+Q: The eutectoid composition of plain-carbon steel in the Fe–Fe₃C diagram is about | Fe–Fe₃C आरेख में सादे कार्बन इस्पात का यूटेक्टॉइड संघटन लगभग है
+SUBJECT: Engineering Materials | अभियांत्रिकी पदार्थ
+TYPE: MCQ
+MARKS: 1
+A: 0.022% C
+B: 0.76–0.8% C
+C: 2.11% C
+D: 4.3% C
+ANSWER: B
+EXPLAIN: Eutectoid (pearlite) forms at about 0.76–0.8% C and 727 °C. 0.022% is max solubility in ferrite, 2.11% is max in austenite, 4.3% is the eutectic. | यूटेक्टॉइड (पर्लाइट) लगभग 0.76–0.8% C और 727 °C पर बनता है। 0.022% फेराइट में अधिकतम विलेयता, 2.11% ऑस्टेनाइट में अधिकतम, और 4.3% यूटेक्टिक है।
+
+Q: A spring–mass system has stiffness 4000 N/m and mass 10 kg. Its natural frequency (in Hz) is ______ (round off to two decimal places) | एक स्प्रिंग–द्रव्यमान निकाय की दृढ़ता 4000 N/m और द्रव्यमान 10 kg है। इसकी प्राकृतिक आवृत्ति (Hz में) ______ है (दो दशमलव तक)
+SUBJECT: Vibrations | कंपन
+TYPE: NAT
+MARKS: 2
+ANSWER: 3.15 to 3.21
+EXPLAIN: ωn = √(k/m) = √400 = 20 rad/s; fn = ωn/2π = 3.18 Hz. | ωn = √(k/m) = √400 = 20 rad/s; fn = ωn/2π = 3.18 Hz।
+
+Q: Which of the following are non-traditional machining processes? (one or more correct) | निम्न में से कौन-सी अपारंपरिक मशीनन प्रक्रियाएँ हैं? (एक या अधिक सही)
+SUBJECT: Manufacturing | विनिर्माण
+TYPE: MSQ
+MARKS: 1
+A: Electric discharge machining (EDM) | विद्युत निर्वहन मशीनन (EDM)
+B: Electrochemical machining (ECM) | विद्युत-रासायनिक मशीनन (ECM)
+C: Broaching | ब्रोचिंग
+D: Ultrasonic machining (USM) | पराश्रव्य मशीनन (USM)
+ANSWER: A, B, D
+EXPLAIN: EDM, ECM and USM remove material without a conventional cutting tool. Broaching is a conventional multi-tooth cutting process. | EDM, ECM और USM पारंपरिक कर्तन औज़ार के बिना पदार्थ हटाते हैं। ब्रोचिंग एक पारंपरिक बहु-दाँत कर्तन प्रक्रिया है।
+
+
+# ================================================================
+TEST: GATE ME Mock Test 2 | GATE ME मॉक टेस्ट 2
+MINUTES: 30
+ABOUT: 15 more questions, slightly more numerical. | 15 और प्रश्न, थोड़े अधिक संख्यात्मक।
+
+Q: For a reversible adiabatic process, the change in entropy of the system is | उत्क्रमणीय रुद्धोष्म प्रक्रम के लिए निकाय की एन्ट्रॉपी में परिवर्तन होता है
+SUBJECT: Thermodynamics | ऊष्मागतिकी
+TYPE: MCQ
+MARKS: 1
+A: positive | धनात्मक
+B: negative | ऋणात्मक
+C: zero | शून्य
+D: infinite | अनंत
+ANSWER: C
+EXPLAIN: Reversible (no generation) + adiabatic (no heat transfer) means ΔS = 0, i.e. the process is isentropic. | उत्क्रमणीय (कोई उत्पादन नहीं) + रुद्धोष्म (कोई ऊष्मा अंतरण नहीं) से ΔS = 0, अर्थात प्रक्रम समएन्ट्रॉपिक है।
+
+Q: A Carnot refrigerator works between −13 °C and 27 °C. Its coefficient of performance is ______ (round off to two decimal places) | एक कार्नो प्रशीतक −13 °C और 27 °C के बीच कार्य करता है। इसका निष्पादन गुणांक ______ है (दो दशमलव तक)
+SUBJECT: Refrigeration & Air Conditioning | प्रशीतन एवं वातानुकूलन
+TYPE: NAT
+MARKS: 2
+ANSWER: 6.45 to 6.55
+EXPLAIN: COP = TL/(TH − TL) = 260/(300 − 260) = 6.5. Always use kelvin. | COP = TL/(TH − TL) = 260/(300 − 260) = 6.5। हमेशा केल्विन लें।
+
+Q: Reynolds number is the ratio of | रेनॉल्ड्स संख्या किसका अनुपात है?
+SUBJECT: Fluid Mechanics | द्रव यांत्रिकी
+TYPE: MCQ
+MARKS: 1
+A: inertia force to viscous force | जड़त्व बल और श्यान बल
+B: inertia force to gravity force | जड़त्व बल और गुरुत्व बल
+C: viscous force to surface tension force | श्यान बल और पृष्ठ तनाव बल
+D: pressure force to inertia force | दाब बल और जड़त्व बल
+ANSWER: A
+EXPLAIN: Re = ρVD/μ = inertia force / viscous force. Inertia/gravity gives the Froude number (squared). | Re = ρVD/μ = जड़त्व बल / श्यान बल। जड़त्व/गुरुत्व से फ्राउड संख्या (का वर्ग) मिलती है।
+
+Q: The gauge pressure at a depth of 10 m in still water (ρ = 1000 kg/m³, g = 9.81 m/s²), in kPa, is ______ | स्थिर जल में 10 m गहराई पर गेज दाब (ρ = 1000 kg/m³, g = 9.81 m/s²), kPa में ______ है
+SUBJECT: Fluid Mechanics | द्रव यांत्रिकी
+TYPE: NAT
+MARKS: 1
+ANSWER: 98.0 to 98.2
+EXPLAIN: p = ρgh = 1000 × 9.81 × 10 = 98,100 Pa = 98.1 kPa. | p = ρgh = 1000 × 9.81 × 10 = 98,100 Pa = 98.1 kPa।
+
+Q: A plane wall 0.2 m thick (k = 1 W/m·K) has its faces at 100 °C and 20 °C. The steady heat flux through it (in W/m²) is ______ | 0.2 m मोटी समतल दीवार (k = 1 W/m·K) के फलक 100 °C और 20 °C पर हैं। इससे स्थायी ऊष्मा फ्लक्स (W/m² में) ______ है
+SUBJECT: Heat Transfer | ऊष्मा अंतरण
+TYPE: NAT
+MARKS: 1
+ANSWER: 399 to 401
+EXPLAIN: q = kΔT/L = 1 × (100 − 20)/0.2 = 400 W/m². | q = kΔT/L = 1 × (100 − 20)/0.2 = 400 W/m²।
+
+Q: The Nusselt number represents the ratio of | नुसेल्ट संख्या किसके अनुपात को दर्शाती है?
+SUBJECT: Heat Transfer | ऊष्मा अंतरण
+TYPE: MCQ
+MARKS: 1
+A: momentum diffusivity to thermal diffusivity | संवेग विसरणशीलता और ऊष्मीय विसरणशीलता
+B: convective to conductive heat transfer at the surface | सतह पर संवहनी और चालनी ऊष्मा अंतरण
+C: buoyancy force to viscous force | उत्प्लावन बल और श्यान बल
+D: inertia force to viscous force | जड़त्व बल और श्यान बल
+ANSWER: B
+EXPLAIN: Nu = hL/k = convection / conduction across the fluid layer. A is the Prandtl number, C relates to the Grashof number, D is the Reynolds number. | Nu = hL/k = संवहन / द्रव परत में चालन। A प्रांटल संख्या है, C ग्राशॉफ संख्या से संबंधित है, D रेनॉल्ड्स संख्या है।
+
+Q: A simply supported beam of span L carries a point load W at mid-span. The maximum bending moment is | L विस्तृति की शुद्धालंबित धरन के मध्य में बिंदु भार W है। अधिकतम बंकन आघूर्ण है
+SUBJECT: Strength of Materials | पदार्थों की सामर्थ्य
+TYPE: MCQ
+MARKS: 1
+A: WL/2
+B: WL/4
+C: WL/8
+D: WL/16
+ANSWER: B
+EXPLAIN: Each support reaction is W/2; at mid-span M = (W/2)(L/2) = WL/4. (WL/8 is for a UDL of total load W.) | प्रत्येक आधार प्रतिक्रिया W/2 है; मध्य में M = (W/2)(L/2) = WL/4। (WL/8 कुल भार W वाले समवितरित भार के लिए है।)
+
+Q: A steel bar 2 m long with cross-section 100 mm² carries an axial tensile load of 20 kN. With E = 200 GPa, its elongation (in mm) is ______ | 2 m लंबी, 100 mm² अनुप्रस्थ काट वाली इस्पात छड़ पर 20 kN का अक्षीय तनन भार है। E = 200 GPa लेते हुए इसका दीर्घीकरण (mm में) ______ है
+SUBJECT: Strength of Materials | पदार्थों की सामर्थ्य
+TYPE: NAT
+MARKS: 2
+ANSWER: 1.99 to 2.01
+EXPLAIN: δ = PL/(AE) = 20000 × 2000 / (100 × 200000) = 2 mm. | δ = PL/(AE) = 20000 × 2000 / (100 × 200000) = 2 mm।
+
+Q: The Euler buckling load of a column with both ends fixed, compared with the same column with both ends hinged, is | दोनों सिरे स्थिर (फिक्स्ड) वाले स्तंभ का ऑयलर बकलिंग भार, उसी स्तंभ के दोनों सिरे कब्ज़ेदार होने की तुलना में होता है
+SUBJECT: Strength of Materials | पदार्थों की सामर्थ्य
+TYPE: MCQ
+MARKS: 2
+A: one-fourth | एक-चौथाई
+B: two times | दोगुना
+C: four times | चार गुना
+D: sixteen times | सोलह गुना
+ANSWER: C
+EXPLAIN: P = π²EI/Le². Fixed–fixed has Le = L/2, so P becomes 4 times the hinged–hinged value. | P = π²EI/Le²। स्थिर–स्थिर में Le = L/2, इसलिए P कब्ज़ेदार–कब्ज़ेदार का 4 गुना हो जाता है।
+
+Q: A four-bar chain has links of length 2, 5, 6 and 7 cm. If the shortest link is fixed, the mechanism obtained is a | एक चार-कड़ी श्रृंखला की कड़ियाँ 2, 5, 6 और 7 cm की हैं। यदि सबसे छोटी कड़ी स्थिर की जाए, तो प्राप्त यंत्रावली है
+SUBJECT: Theory of Machines | मशीनों का सिद्धांत
+TYPE: MCQ
+MARKS: 2
+A: double-crank mechanism | द्वि-क्रैंक यंत्रावली
+B: crank–rocker mechanism | क्रैंक–रॉकर यंत्रावली
+C: double-rocker mechanism | द्वि-रॉकर यंत्रावली
+D: triple-rocker mechanism | त्रि-रॉकर यंत्रावली
+ANSWER: A
+EXPLAIN: s + l = 2 + 7 = 9 < p + q = 5 + 6 = 11, so Grashof's condition holds. Fixing the shortest link gives a double-crank. | s + l = 2 + 7 = 9 < p + q = 5 + 6 = 11, अतः ग्राशॉफ शर्त पूरी होती है। सबसे छोटी कड़ी स्थिर करने पर द्वि-क्रैंक मिलता है।
+
+Q: The theoretical stress concentration factor is defined as | सैद्धांतिक प्रतिबल सांद्रण गुणांक की परिभाषा है
+SUBJECT: Machine Design | मशीन डिज़ाइन
+TYPE: MCQ
+MARKS: 1
+A: endurance limit ÷ ultimate strength | सहनशीलता सीमा ÷ चरम सामर्थ्य
+B: maximum stress at the discontinuity ÷ nominal stress | असांतत्य पर अधिकतम प्रतिबल ÷ नाममात्र प्रतिबल
+C: yield strength ÷ working stress | पराभव सामर्थ्य ÷ कार्यकारी प्रतिबल
+D: nominal stress ÷ maximum stress at the discontinuity | नाममात्र प्रतिबल ÷ असांतत्य पर अधिकतम प्रतिबल
+ANSWER: B
+EXPLAIN: Kt = σmax/σnominal, always ≥ 1. Option C is the factor of safety. | Kt = σmax/σnominal, हमेशा ≥ 1। विकल्प C सुरक्षा गुणांक है।
+
+Q: In orthogonal cutting with a 0° rake angle, the chip thickness ratio is 0.5. The shear angle (in degrees) is ______ (round off to one decimal place) | 0° रेक कोण वाले लंबकोणीय कर्तन में चिप मोटाई अनुपात 0.5 है। अपरूपण कोण (डिग्री में) ______ है (एक दशमलव तक)
+SUBJECT: Manufacturing | विनिर्माण
+TYPE: NAT
+MARKS: 2
+ANSWER: 26.4 to 26.7
+EXPLAIN: tan φ = r cos α / (1 − r sin α) = 0.5 × 1 / (1 − 0) = 0.5, so φ = 26.6°. | tan φ = r cos α / (1 − r sin α) = 0.5 × 1 / (1 − 0) = 0.5, अतः φ = 26.6°।
+
+Q: Which arc welding process uses a non-consumable electrode? | कौन-सी आर्क वेल्डिंग प्रक्रिया अनुपभोज्य इलेक्ट्रोड का उपयोग करती है?
+SUBJECT: Manufacturing | विनिर्माण
+TYPE: MCQ
+MARKS: 1
+A: Metal inert gas (MIG) welding | मेटल इनर्ट गैस (MIG) वेल्डिंग
+B: Tungsten inert gas (TIG) welding | टंगस्टन इनर्ट गैस (TIG) वेल्डिंग
+C: Submerged arc welding (SAW) | निमग्न आर्क वेल्डिंग (SAW)
+D: Shielded metal arc welding (SMAW) | परिरक्षित धातु आर्क वेल्डिंग (SMAW)
+ANSWER: B
+EXPLAIN: TIG uses a tungsten electrode that does not melt; filler, if needed, is added separately. MIG, SAW and SMAW all consume the electrode. | TIG में टंगस्टन इलेक्ट्रोड पिघलता नहीं; आवश्यक हो तो पूरक धातु अलग से डाली जाती है। MIG, SAW और SMAW में इलेक्ट्रोड उपभोग होता है।
+
+Q: Two fair dice are thrown. The probability that the sum of the numbers is 7 is | दो निष्पक्ष पासे फेंके जाते हैं। अंकों का योग 7 आने की प्रायिकता है
+SUBJECT: Engineering Mathematics | अभियांत्रिकी गणित
+TYPE: MCQ
+MARKS: 1
+A: 1/12
+B: 1/9
+C: 1/6
+D: 5/36
+ANSWER: C
+EXPLAIN: Favourable pairs: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6 out of 36, so 1/6. | अनुकूल जोड़े: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 36 में से 6, अतः 1/6।
+
+Q: Which of the following statements about PERT and CPM are correct? (one or more correct) | PERT और CPM के बारे में निम्न में से कौन-से कथन सही हैं? (एक या अधिक सही)
+SUBJECT: Industrial Engineering | औद्योगिक अभियांत्रिकी
+TYPE: MSQ
+MARKS: 2
+A: CPM uses deterministic activity times | CPM निश्चित (नियतात्मक) गतिविधि समय लेता है
+B: PERT uses three time estimates for each activity | PERT प्रत्येक गतिविधि के लिए तीन समय अनुमान लेता है
+C: The critical path is the shortest path through the network | क्रांतिक पथ नेटवर्क का सबसे छोटा पथ है
+D: Activities on the critical path have zero total float | क्रांतिक पथ की गतिविधियों का कुल फ़्लोट शून्य होता है
+ANSWER: A, B, D
+EXPLAIN: The critical path is the LONGEST path; it fixes the project duration. The other three statements are true. | क्रांतिक पथ सबसे लंबा पथ होता है; यही परियोजना अवधि तय करता है। बाकी तीनों कथन सही हैं।
