@@ -74,7 +74,7 @@ ANSWER: C
 EXPLAIN: From the Hagen–Poiseuille equation, f = 64/Re. (16/Re is the Fanning factor; 0.316/Re^0.25 is Blasius for turbulent flow.) | हेगन–प्वाज़ुई समीकरण से f = 64/Re। (16/Re फैनिंग गुणांक है; 0.316/Re^0.25 विक्षुब्ध प्रवाह का ब्लासियस सूत्र है।)
 
 Q: A solid circular shaft of 50 mm diameter transmits a torque of 1 kN·m. The maximum shear stress in the shaft (in MPa) is ______ (round off to one decimal place) | 50 mm व्यास की ठोस वृत्ताकार शाफ़्ट 1 kN·m बल-आघूर्ण संचारित करती है। शाफ़्ट में अधिकतम अपरूपण प्रतिबल (MPa में) ______ है (एक दशमलव तक)
-SUBJECT: Strength of Materials | पदार्थों की सामर्थ्य
+SUBJECT: Mechanics of Materials | पदार्थों की यांत्रिकी
 TYPE: NAT
 MARKS: 2
 ANSWER: 40.5 to 41.0
@@ -253,7 +253,7 @@ ANSWER: B
 EXPLAIN: Nu = hL/k = convection / conduction across the fluid layer. A is the Prandtl number, C relates to the Grashof number, D is the Reynolds number. | Nu = hL/k = संवहन / द्रव परत में चालन। A प्रांटल संख्या है, C ग्राशॉफ संख्या से संबंधित है, D रेनॉल्ड्स संख्या है।
 
 Q: A simply supported beam of span L carries a point load W at mid-span. The maximum bending moment is | L विस्तृति की शुद्धालंबित धरन के मध्य में बिंदु भार W है। अधिकतम बंकन आघूर्ण है
-SUBJECT: Strength of Materials | पदार्थों की सामर्थ्य
+SUBJECT: Mechanics of Materials | पदार्थों की यांत्रिकी
 TYPE: MCQ
 MARKS: 1
 A: WL/2
@@ -264,14 +264,14 @@ ANSWER: B
 EXPLAIN: Each support reaction is W/2; at mid-span M = (W/2)(L/2) = WL/4. (WL/8 is for a UDL of total load W.) | प्रत्येक आधार प्रतिक्रिया W/2 है; मध्य में M = (W/2)(L/2) = WL/4। (WL/8 कुल भार W वाले समवितरित भार के लिए है।)
 
 Q: A steel bar 2 m long with cross-section 100 mm² carries an axial tensile load of 20 kN. With E = 200 GPa, its elongation (in mm) is ______ | 2 m लंबी, 100 mm² अनुप्रस्थ काट वाली इस्पात छड़ पर 20 kN का अक्षीय तनन भार है। E = 200 GPa लेते हुए इसका दीर्घीकरण (mm में) ______ है
-SUBJECT: Strength of Materials | पदार्थों की सामर्थ्य
+SUBJECT: Mechanics of Materials | पदार्थों की यांत्रिकी
 TYPE: NAT
 MARKS: 2
 ANSWER: 1.99 to 2.01
 EXPLAIN: δ = PL/(AE) = 20000 × 2000 / (100 × 200000) = 2 mm. | δ = PL/(AE) = 20000 × 2000 / (100 × 200000) = 2 mm।
 
 Q: The Euler buckling load of a column with both ends fixed, compared with the same column with both ends hinged, is | दोनों सिरे स्थिर (फिक्स्ड) वाले स्तंभ का ऑयलर बकलिंग भार, उसी स्तंभ के दोनों सिरे कब्ज़ेदार होने की तुलना में होता है
-SUBJECT: Strength of Materials | पदार्थों की सामर्थ्य
+SUBJECT: Mechanics of Materials | पदार्थों की यांत्रिकी
 TYPE: MCQ
 MARKS: 2
 A: one-fourth | एक-चौथाई
