@@ -1,5 +1,5 @@
 // Yantrika offline cache. The page is one file, so caching it makes calculators and glossary work offline.
-const C='yantrika-v4',FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./questions.txt'];
+const C='yantrika-v7',FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./questions.txt'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return; // never cache community (Supabase) traffic
