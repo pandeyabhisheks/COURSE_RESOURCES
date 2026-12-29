@@ -146,7 +146,7 @@ footer{padding:26px 0;color:var(--mut);font-size:.85rem}
 <section id="home" class="view">
 <div class="hero"><div class="evo"><span>🌱</span><span data-k="evo">Yantrika is evolving, and so can you. Let's evolve it together.</span><button class="evb" data-go="community" data-k="evo_b">Share your ideas →</button></div><h1 data-k="hero_h">All about Mechanical Engineering</h1>
 <p data-k="hero_p">Calculators, a searchable glossary and a subject map, built branch by branch for AKTU students and the wider mechanical community.</p>
-<div class="btns"><button class="btn" data-go="calculators" data-k="b1">Try a calculator</button><button class="btn o" data-go="glossary" data-k="b2">Search the glossary</button><button class="btn o" data-go="exams" data-k="b3">GATE practice</button></div>
+<div class="btns"><button class="btn" data-go="calculators" data-k="b1">Try a calculator</button><button class="btn o" data-go="glossary" data-k="b2">Search the glossary</button><button class="btn o" data-go="exams" data-k="b3">GATE practice</button><a class="btn o" style="text-decoration:none" href="hydraulic-machines.html" data-k="b_sim">Turbine and pump simulator</a></div>
 <div class="stats"><div><b id="n1"></b><span data-k="st1">calculators</span></div><div><b id="n2"></b><span data-k="st2">glossary terms</span></div><div><b id="n3"></b><span data-k="st3">subjects</span></div></div></div>
 <div class="gsb"><input id="gs" type="search" data-kp="gs_ph" placeholder="Search everything: calculators, terms, subjects" aria-label="Search everything"><div id="gsr"></div></div>
 <div class="card" id="act"></div>
@@ -1394,7 +1394,7 @@ document.addEventListener('click',e=>{const o=$('#xcbt');if(!o||o.hidden||!o.con
 
 /* ---------- Exams: GATE-style practice tests (runs fully in the browser) ---------- */
 Object.assign(I,{
-nav_x:['Exams','परीक्षा'],b3:['GATE practice','GATE अभ्यास'],
+nav_x:['Exams','परीक्षा'],b3:['GATE practice','GATE अभ्यास'],b_sim:['Turbine and pump simulator','टरबाइन और पंप सिमुलेटर'],
 x_h:['Competitive & Academic Exams','प्रतियोगी एवं शैक्षणिक परीक्षाएँ'],
 x_sub:['GATE-level practice tests with a timer and negative marking. Your result, the right answers and explanations appear as soon as you submit, compared with the last five years of GATE ME results.','टाइमर और ऋणात्मक अंकन के साथ GATE स्तर की अभ्यास परीक्षाएँ। सबमिट करते ही आपका परिणाम, सही उत्तर और व्याख्या दिखती है, पिछले पाँच वर्षों के GATE ME परिणामों से तुलना सहित।'],
 x_tests:['Mock tests','मॉक टेस्ट'],x_subj:['Practice by subject','विषय अनुसार अभ्यास'],

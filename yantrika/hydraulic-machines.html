@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>Hydraulic Machines Simulator</title>
+<meta name="claude:search" content="An interactive simulator of five hydraulic machines: Pelton wheel, Francis turbine, Kaplan turbine, centrifugal pump and reciprocating pump. Move sliders to change head, flow, speed and size, and watch the animated machine, power, efficiency, velocity triangles, characteristic curves and theory update. English and Hindi. A fluid mechanics virtual lab with a teal stage and orange runners.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Saira:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061a20);--ink:light-dark(#0b2a32,#e4f1f3);--mu:light-dark(#4b666e,#9db8be);--ln:light-dark(#d3dfe2,#1f424b);--band:light-dark(#e9f3f4,#0a262e);--ac:light-dark(#c2410c,#ff8a4c);--s1:light-dark(#0a7ea4,#2a9fc4);--s2:light-dark(#d9480f,#e8652a);--s3:light-dark(#7a3fa8,#a678d8);--bad:light-dark(#b42318,#ff9b8f);
+--deep:#063a45;--deep2:#0b4c5a;--dl:#2c6b78;--on:#f2fbfc;--onmu:#b4d5db}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,'Noto Sans Devanagari','Nirmala UI',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Saira,Mukta,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,3.6vw,42px)}h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:6px}h3{font-size:18px;line-height:1.25}
+p{margin:0 0 12px;max-width:70ch}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,2.5vw)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;padding:6px 16px;border-radius:6px;border:1px solid var(--ln);background:none;font-weight:600}
+:focus-visible{outline:3px solid #ff8a4c;outline-offset:2px}
+#stage{background:var(--deep);color:var(--on);color-scheme:dark;padding-block:18px 28px}
+#stage:fullscreen{overflow:auto}
+#stage button{border-color:var(--dl)}#stage button:hover{background:var(--deep2)}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top p{margin:2px 0 0;color:var(--onmu)}.acts{display:flex;gap:8px}
+#tabs{display:flex;gap:4px;overflow-x:auto;margin:14px 0 16px;border-bottom:1px solid var(--dl)}
+#tabs button{flex:none;border:0;border-radius:6px 6px 0 0;color:var(--onmu)}#tabs button[aria-pressed=true]{background:var(--on);color:var(--deep)}
+.g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-areas:"v c" "k c";grid-template-rows:auto 1fr;gap:18px 28px}
+#view{grid-area:v;background:var(--deep)}#view canvas{display:block;width:100%;aspect-ratio:700/420}
+#key{grid-area:k}#ctl{grid-area:c}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{font-size:14px;color:var(--mu)}#stage .note{color:var(--onmu);margin:0}
+.sl{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;padding-bottom:4px}
+.sl label{font-size:15px;line-height:1.25}.sl span{display:flex;gap:5px;align-items:center;font-size:14px;color:var(--onmu)}
+.sl input[type=number]{width:82px;height:32px;background:var(--deep2);border:1px solid var(--dl);border-radius:5px;padding:0 6px;text-align:right;color:var(--on);font-weight:600;font-size:16px;appearance:textfield;-moz-appearance:textfield}
+.sl i{font-style:normal;min-width:2.6em}.sl input[type=range]{grid-column:1/-1;width:100%;height:26px;margin:0;accent-color:#ff8a4c}
+.chk{display:flex;gap:10px;align-items:center;min-height:40px}.chk input{width:20px;height:20px;accent-color:#ff8a4c}
+#msg div{padding:8px 12px;border-radius:6px;margin-bottom:10px;font-size:15px;line-height:1.4;background:var(--deep2)}#msg .bad{background:#ffe1d6;color:#7a1f06}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
+dt{font-size:14px;line-height:1.25;color:var(--mu)}dd{margin:2px 0 0;font:600 20px/1.2 Saira,Mukta,sans-serif}
+.big dt{color:var(--onmu)}.big dd{font-size:clamp(22px,2.6vw,32px)}.big div{border-top:2px solid #ff8a4c;padding-top:8px;display:flex;flex-direction:column;justify-content:space-between}
+section{padding-block:clamp(28px,4vw,52px)}section.b{background:var(--band)}
+#try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#try button{text-align:start;padding:14px 16px;background:var(--bg);display:block;font-weight:400;line-height:1.45}#try button:hover,#try button[aria-pressed=true]{border-color:var(--ac)}#try b{display:block;font-size:17px;color:var(--ac)}
+#en{display:flex;gap:2px;height:44px;margin:16px 0 14px}#en i{display:block;min-width:2px;border-radius:3px}
+#enl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 20px;margin:0}#enl i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:7px}
+#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px 24px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--ln)}
+#tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:14px}#tri canvas{display:block;width:100%;height:290px}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 28px;margin-top:16px}
+.ch{position:relative}.ch svg{display:block;width:100%;height:250px;overflow:visible;touch-action:pan-y}.ch text{font-size:13px;fill:var(--mu)}
+.lg{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--mu);min-height:22px}.lg i{display:inline-block;width:18px;border-top:3px solid;vertical-align:middle;margin-inline-end:6px}
+.tip{position:absolute;top:44px;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:5px;padding:5px 9px;font-size:14px;line-height:1.35;white-space:nowrap}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}td,th{padding:6px 10px;text-align:right;border-bottom:1px solid var(--ln);white-space:nowrap}
+#th{columns:2;column-gap:48px}#th p{break-inside:avoid;max-width:none}code{background:var(--band);padding:1px 5px;border-radius:4px;font-size:15px;overflow-wrap:anywhere}
+footer{background:var(--deep);color:var(--onmu);padding-block:22px}footer p{margin:0}footer a{color:var(--on)}
+@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "k" "c";gap:14px}#view{position:sticky;top:0;z-index:2;margin-inline:-16px;padding-inline:8px;border-bottom:1px solid var(--dl)}#view .row{padding-inline:8px 8px;padding-bottom:6px}#try{grid-template-columns:1fr}#th{columns:1}.big{grid-template-columns:repeat(2,minmax(0,1fr))}#view .note{display:none}}
+</style></head><body>
+<div id="stage"><div class="w">
+<div class="top"><div><h1 data-t="title"></h1><p data-t="sub"></p></div><div class="acts"><button id="lang"></button><button id="full" data-t="full"></button></div></div>
+<div id="tabs" role="group"></div>
+<div class="g">
+<div id="view"><canvas id="cv" role="img"></canvas><div class="row"><button id="play"></button><button id="reset" data-t="reset"></button><p class="note" data-t="anim"></p></div></div>
+<div id="key"><div id="msg" role="status"></div><dl class="big" id="big"></dl></div>
+<div id="ctl"></div>
+</div></div></div>
+<main>
+<section><div class="w"><h2 data-t="tryh"></h2><p class="note" data-t="tryp"></p><div id="try"></div></div></section>
+<section class="b"><div class="w"><h2 id="enh"></h2><p class="note" id="enp"></p><div id="en" role="img"></div><dl id="enl"></dl><dl id="all"></dl></div></section>
+<section><div class="w"><h2 id="trih"></h2><p class="note" id="trip"></p><div id="tri"></div></div></section>
+<section class="b"><div class="w"><h2 id="chh"></h2><p class="note" id="chp"></p><div class="cs" id="cs"></div>
+<div class="row" style="margin-top:26px;justify-content:space-between"><h3 data-t="tab"></h3><span class="row"><span class="note" id="csvm" role="status"></span><button id="csv" data-t="csv"></button></span></div><div class="scroll" tabindex="0"><table id="tb"></table></div></div></section>
+<section><div class="w"><h2 data-t="thh"></h2><div id="th" style="margin-top:14px"></div></div></section>
+</main>
+<footer><div class="w"><p><span data-t="foot"></span> <a href="https://tinyurl.com/yantrika-gate">Yantrika</a></p></div></footer>
+<script>{
+const $=i=>document.getElementById(i),G=9.81,RHO=1000,PI=Math.PI,DR=PI/180;
+let hi=false;const t=x=>Array.isArray(x)?x[hi?1:0]:x;
+const T={title:['Hydraulic Machines Simulator','हाइड्रोलिक मशीन सिमुलेटर'],
+sub:['Fluid Mechanics and Fluid Machines, BME302. A simplified teaching model.','फ्लूइड मैकेनिक्स एवं फ्लूइड मशीन्स, BME302। पढ़ाई के लिए सरल मॉडल।'],
+full:['Full screen','पूरी स्क्रीन'],reset:['Reset','रीसेट'],play:['Play','चलाएँ'],pause:['Pause','रोकें'],
+anim:['Motion is slowed for viewing. It is not the real speed.','गति देखने के लिए धीमी की गई है, यह असली गति नहीं है।'],
+tryh:['Try these experiments','ये प्रयोग करके देखें'],tryp:['Tap one to set the sliders, then watch the machine and the numbers.','किसी एक को दबाएँ, स्लाइडर अपने आप सेट होंगे। फिर मशीन और अंक देखें।'],
+tab:['Table of values','मानों की तालिका'],csv:['Download CSV','CSV डाउनलोड करें'],copied:['Download is not available here, so the table was copied. Paste it into Excel or Sheets.','यहाँ डाउनलोड उपलब्ध नहीं है, इसलिए तालिका कॉपी कर दी गई। Excel या Sheets में पेस्ट करें।'],failed:['Could not save the table here.','तालिका यहाँ सेव नहीं हो सकी।'],
+thh:['Theory and assumptions','सिद्धांत और मान्यताएँ'],foot:['Part of','यह इसका भाग है:'],
+ok:['The operating point is physically consistent.','यह ऑपरेटिंग पॉइंट भौतिक रूप से सही है।']};
+const S=(k,l,u,mn,mx,v,st)=>({k,l,u,mn,mx,v,st}),rpm=['rpm','rpm'];
+const lm=S('lm',['Mechanical loss','यांत्रिक हानि'],'%',0,15,3,.5),lv=S('lv',['Volumetric loss (leakage)','आयतनिक हानि (रिसाव)'],'%',0,10,2,.5),
+nH=['Net head H','नेट हेड H'],dQ=['Discharge Q','डिस्चार्ज Q'],nN=['Speed N','गति N'],gv=['Guide vane angle α1','गाइड वेन कोण α1'];
+const M={
+pelton:{n:['Pelton wheel','पेल्टन व्हील'],s:[S('H',nH,'m',100,800,300,5),S('Q',['Jet discharge Q','जेट डिस्चार्ज Q'],'m³/s',.2,4,1,.05),S('N',nN,'rpm',150,1000,500,10),S('D1',['Pitch circle diameter D','पिच सर्कल व्यास D'],'m',.5,3,1.3,.05),S('phi',['Bucket exit angle φ','बकेट निकास कोण φ'],'°',5,40,15,1),lm,lv],
+ x:[[['Find the best speed','सबसे अच्छी गति खोजें'],['Bucket speed is half the jet speed, so efficiency peaks.','बकेट की गति जेट की आधी है, इसलिए दक्षता सबसे अधिक है।'],{N:550}],[['Run it slowly','धीमा चलाएँ'],['The buckets lag the jet, so the water leaves still carrying much of its energy.','बकेट जेट से बहुत पीछे हैं, इसलिए पानी काफी ऊर्जा लेकर निकल जाता है।'],{N:200}],[['Outrun the jet','जेट से तेज चलाएँ'],['The bucket is faster than the jet, so the jet can no longer push it.','बकेट जेट से तेज है, इसलिए जेट उसे धकेल नहीं सकता।'],{N:1000,D1:1.5}]]},
+francis:{n:['Francis turbine','फ्रांसिस टरबाइन'],s:[S('H',nH,'m',10,200,40,1),S('Q',dQ,'m³/s',1,20,5,.1),S('N',nN,'rpm',100,1000,300,10),S('D1',['Runner inlet diameter D1','रनर इनलेट व्यास D1'],'m',.5,3,1.2,.05),S('D2',['Exit (draft tube) diameter D2','निकास (ड्राफ्ट ट्यूब) व्यास D2'],'m',.3,2,1,.05),S('a1',gv,'°',10,60,30,1),lm,lv],
+ x:[[['Open the guide vanes','गाइड वेन खोलें'],['A steeper angle gives less whirl, so the runner takes less work from each kilogram.','कोण बढ़ने पर व्हर्ल घटता है, इसलिए रनर को प्रति किलोग्राम कम कार्य मिलता है।'],{a1:50}],[['Narrow the exit','निकास सँकरा करें'],['The water leaves faster and carries more of the head away with it.','पानी तेज निकलता है और हेड का बड़ा भाग साथ ले जाता है।'],{D2:.8,N:200}],[['Ask for too much','बहुत अधिक माँगें'],['At this speed the runner would need more energy than the head can give.','इस गति पर रनर को हेड से मिल सकने वाली ऊर्जा से अधिक चाहिए।'],{N:400}]]},
+kaplan:{n:['Kaplan turbine','कैप्लान टरबाइन'],s:[S('H',nH,'m',5,50,15,1),S('Q',dQ,'m³/s',2,40,12,.5),S('N',nN,'rpm',60,500,250,10),S('D1',['Runner tip diameter D','रनर टिप व्यास D'],'m',1,5,2.6,.05),S('a1',gv,'°',10,60,26,1),lm,lv],
+ x:[[['More water, same blades','वही ब्लेड, अधिक पानी'],['Flow rises while the vanes open to match, so power grows at a similar efficiency.','पानी बढ़ता है और वेन उसी हिसाब से खुलते हैं, इसलिए लगभग उसी दक्षता पर शक्ति बढ़ती है।'],{Q:20,a1:39}],[['Open the guide vanes','गाइड वेन खोलें'],['With the same flow, whirl drops and so does efficiency.','उतने ही पानी में व्हर्ल घटता है और दक्षता भी घटती है।'],{a1:45}],[['Spin it too fast','बहुत तेज घुमाएँ'],['The work asked for is more than the available head.','माँगा गया कार्य उपलब्ध हेड से अधिक है।'],{N:350}]]},
+cpump:{n:['Centrifugal pump','अपकेंद्री पंप'],s:[S('N',nN,'rpm',600,3000,1450,10),S('D2',['Impeller diameter D2','इम्पेलर व्यास D2'],'m',.1,.6,.3,.01),S('b2',['Impeller width b2','इम्पेलर चौड़ाई b2'],'m',.01,.08,.025,.001),S('B',['Blade outlet angle β2','ब्लेड निकास कोण β2'],'°',15,45,25,1),S('D1',['Eye diameter D1','आई व्यास D1'],'m',.05,.3,.14,.01),S('Hs',['Static head Hs','स्टैटिक हेड Hs'],'m',0,40,15,.5),S('K',['Pipe resistance K (H = Hs + KQ²)','पाइप प्रतिरोध K (H = Hs + KQ²)'],'s²/m⁵',500,20000,4000,100),S('hs',['Suction lift (negative if flooded)','सक्शन लिफ्ट (फ्लडेड हो तो ऋणात्मक)'],'m',-3,8,3,.1),S('T',['Water temperature','पानी का तापमान'],'°C',5,90,20,1)],
+ x:[[['Throttle the valve','वाल्व थोड़ा बंद करें'],['More pipe resistance moves the operating point to less flow and more head.','पाइप प्रतिरोध बढ़ने से डिस्चार्ज घटता है और हेड बढ़ता है।'],{K:15000}],[['Make it cavitate','कैविटेशन कराएँ'],['Hot water and a high lift leave too little pressure at the eye.','गर्म पानी और ऊँची लिफ्ट से आई पर दाब बहुत कम रह जाता है।'],{T:80,hs:5}],[['Slow it until flow stops','प्रवाह रुकने तक धीमा करें'],['The pump can no longer reach the static head, so nothing is delivered.','पंप स्टैटिक हेड तक नहीं पहुँच पाता, इसलिए पानी नहीं निकलता।'],{N:900,Hs:20}]]},
+rpump:{n:['Reciprocating pump','प्रत्यागामी पंप'],s:[S('N',['Crank speed N','क्रैंक गति N'],'rpm',20,120,60,1),S('L',['Stroke L','स्ट्रोक L'],'m',.1,.6,.3,.01),S('D',['Piston diameter D','पिस्टन व्यास D'],'m',.05,.3,.15,.005),S('sl',['Slip','स्लिप'],'%',0,15,4,.5),S('hs',['Suction head hs','सक्शन हेड hs'],'m',0,8,3,.1),S('hd',['Delivery head hd','डिलीवरी हेड hd'],'m',5,60,20,1),S('ls',['Suction pipe length','सक्शन पाइप लंबाई'],'m',1,15,3,.5),S('ds',['Suction pipe diameter','सक्शन पाइप व्यास'],'m',.05,.2,.12,.005),S('ld',['Delivery pipe length','डिलीवरी पाइप लंबाई'],'m',2,40,8,1),S('dd',['Delivery pipe diameter','डिलीवरी पाइप व्यास'],'m',.05,.2,.1,.005)],chk:[['dbl',['Double acting','डबल एक्टिंग']],['air',['Air vessels fitted','एयर वेसल लगे हैं']]],
+ x:[[['Speed it up','गति बढ़ाएँ'],['The suction head falls below 2.5 m absolute, so the water column can separate.','सक्शन हेड 2.5 m निरपेक्ष से नीचे जाता है, इसलिए जल स्तंभ टूट सकता है।'],{N:100}],[['Add air vessels','एयर वेसल लगाएँ'],['Same high speed, but the pipe flow is steadier and the risk goes away.','वही तेज गति, पर पाइप में प्रवाह एकसमान है और खतरा हट जाता है।'],{N:100,air:true}],[['Pump on both strokes','दोनों स्ट्रोक में पंप करें'],['Double acting delivers on both strokes, so discharge doubles in this model.','डबल एक्टिंग दोनों स्ट्रोक में पानी देता है, इसलिए इस मॉडल में डिस्चार्ज दोगुना है।'],{dbl:true}]]}};
+let cur='francis',p={},R0=null,lab=null;
+const nf=v=>v==null||!isFinite(v)?'–':Math.abs(v)>=100?v.toFixed(0):Math.abs(v)>=10?v.toFixed(1):v.toFixed(2);
+const dp=s=>(String(s.st).split('.')[1]||'').length;
+const def=k=>{const o={};M[k].s.forEach(s=>o[s.k]=s.v);(M[k].chk||[]).forEach(c=>o[c[0]]=false);return o};
+const shP=['Shaft power','शाफ्ट शक्ति'],oE=['Overall efficiency','कुल दक्षता'],hE=['Hydraulic efficiency','हाइड्रोलिक दक्षता'],nS=['Specific speed Ns','विशिष्ट गति Ns'];
+
+/* ---------- turbines ---------- */
+function turb(q,k){
+ const Pin=RHO*G*q.Q*q.H,Qr=q.Q*(1-q.lv/100),gh=G*q.H;let W,i,o,ex=[],U1;
+ if(k=='pelton'){const V1=.98*Math.sqrt(2*gh);U1=PI*q.D1*q.N/60;const Vr=V1-U1,c=Math.cos(q.phi*DR),s=Math.sin(q.phi*DR);
+  W=U1*Vr*(1+.95*c);i={U:U1,Vw:V1,Vf:0};o={U:U1,Vw:U1-.95*Vr*c,Vf:.95*Vr*s};
+  const d=Math.sqrt(4*Qr/PI/V1);ex=[[['Jet speed V1','जेट गति V1'],nf(V1)+' m/s'],[['Jet diameter d','जेट व्यास d'],nf(d*1000)+' mm'],[['Jet ratio D/d','जेट अनुपात D/d'],nf(q.D1/d)],[['Speed ratio U/V1','गति अनुपात U/V1'],(U1/V1).toFixed(2)]];}
+ else{let A1,U2;if(k=='francis'){U1=PI*q.D1*q.N/60;U2=PI*q.D2*q.N/60;A1=PI*q.D1*.1*q.D1}else{U1=U2=PI*.7*q.D1*q.N/60;A1=PI/4*q.D1*q.D1*.84}
+  const Vf1=Qr/A1,Vw=Vf1/Math.tan(q.a1*DR),Vf2=k=='francis'?Qr/(PI/4*q.D2*q.D2):Vf1;W=U1*Vw;i={U:U1,Vw,Vf:Vf1};o={U:U2,Vw:0,Vf:Vf2};
+  ex=[[['Flow velocity Vf1','प्रवाह वेग Vf1'],nf(Vf1)+' m/s'],[['Blade angle β1 needed (from motion direction)','आवश्यक ब्लेड कोण β1 (गति की दिशा से)'],nf(Math.atan2(Vf1,Vw-U1)/DR)+'°']];}
+ const ke=(o.Vw*o.Vw+o.Vf*o.Vf)/2,Ps=RHO*Qr*W*(1-q.lm/100),w=[];
+ const jet=k=='pelton'&&U1>=.98*Math.sqrt(2*gh),over=W+ke>gh*1.001&&!jet;
+ if(over)w.push(['Energy balance violated: runner work plus exit energy is more than the head available. Reduce N or D, or change the angle.','ऊर्जा संतुलन टूट रहा है: रनर का कार्य और निकास ऊर्जा मिलकर उपलब्ध हेड से अधिक हैं। N या D घटाएँ, या कोण बदलें।']);
+ if(jet)w.push(['Bucket speed is not below jet speed, so there is no useful jet action.','बकेट की गति जेट की गति से कम नहीं है, इसलिए जेट कोई उपयोगी कार्य नहीं करता।']);
+ const bad=over||jet,X=v=>bad?'–':v,Qp=RHO*G*Qr*q.H;
+ return{key:[[shP,X(nf(Ps/1e3)+' kW')],[oE,X(nf(Ps/Pin*100)+' %')],[['Hydraulic power ρgQH','हाइड्रोलिक शक्ति ρgQH'],nf(Pin/1e3)+' kW'],[nS,X(nf(q.N*Math.sqrt(Math.max(0,Ps)/1e3)/Math.pow(q.H,1.25)))]],
+  res:[[['Runner work w','रनर का कार्य w'],nf(W)+' J/kg'],[['Hydraulic efficiency w/gH','हाइड्रोलिक दक्षता w/gH'],X(nf(W/gh*100)+' %')],[['Blade speed U1','ब्लेड गति U1'],nf(U1)+' m/s'],...ex],
+  en:bad?null:[[['Shaft power','शाफ्ट शक्ति'],Ps],[['Mechanical loss','यांत्रिक हानि'],RHO*Qr*W*q.lm/100],[['Leaves with the water','पानी के साथ निकली ऊर्जा'],RHO*Qr*ke],[k=='pelton'?['Nozzle and bucket friction','नोज़ल और बकेट घर्षण']:['Other losses before and in the runner','रनर में और उससे पहले की अन्य हानियाँ'],Math.max(0,Qp-RHO*Qr*(W+ke))],[['Leakage','रिसाव'],Pin-Qp]],
+  warn:w,bad,tri:[[['Inlet triangle','इनलेट त्रिभुज'],i,'₁'],[['Outlet triangle','आउटलेट त्रिभुज'],o,'₂']],Ps,W,gh,U1,eta:Ps/Pin};}
+
+/* ---------- centrifugal pump ---------- */
+function cp(q){
+ const U2=PI*q.D2*q.N/60,cot=1/Math.tan(q.B*DR),Ar=PI*q.D2*q.b2,sg=.85,kin=600*Math.pow(.3/q.D2,4);
+ const Ht=x=>sg*U2*U2/G-U2*cot/G*x/Ar,Ha=x=>Ht(x)-kin*x*x,Hy=x=>q.Hs+q.K*x*x,Qm=sg*U2*Ar/cot;
+ let lo=0,hh=Qm,Q=0;const w=[];
+ if(Ha(0)>Hy(0)){for(let n=0;n<60;n++){const m=(lo+hh)/2;Ha(m)>Hy(m)?lo=m:hh=m}Q=(lo+hh)/2}else w.push(['Shut-off head is below the static head, so the pump delivers no flow. Raise N or D2, or lower Hs.','शट-ऑफ हेड स्टैटिक हेड से कम है, इसलिए पंप पानी नहीं देता। N या D2 बढ़ाएँ, या Hs घटाएँ।']);
+ const em=.95,ev=.96,eff=x=>{const h=Ha(x),y=Ht(x);return y>0&&h>0?h/y*em*ev*100:null},BP=x=>RHO*G*x/ev*Ht(x)/em/1e3;
+ const H=Ha(Q),Hth=Ht(Q),Vf2=Q/Ar,Vw2=sg*U2-Vf2*cot,B=BP(Q),X=v=>Q>0?v:'–';
+ const pvm=Math.pow(10,8.07131-1730.63/(233.426+q.T))*.133322*1000/(RHO*G),hf=100*Q*Q;
+ const Na=101.3e3/(RHO*G)-pvm-q.hs-hf,V1=Q/(PI/4*q.D1*q.D1),U1=PI*q.D1*q.N/60,Nr=1.1*V1*V1/2/G+.3*(V1*V1+U1*U1)/2/G,cav=Q>0&&Na<Nr;
+ if(cav)w.push(['Cavitation risk: NPSH available ('+nf(Na)+' m) is below NPSH required ('+nf(Nr)+' m). Reduce suction lift or water temperature.','कैविटेशन का खतरा: उपलब्ध NPSH ('+nf(Na)+' m) आवश्यक NPSH ('+nf(Nr)+' m) से कम है। सक्शन लिफ्ट या पानी का तापमान घटाएँ।']);
+ const xs=[],n=40;for(let j=0;j<=n;j++)xs.push(Qm*j/n);const Pw=RHO*G*Q*H,Bw=B*1e3;
+ return{key:[[['Flow Q','प्रवाह Q'],nf(Q*1000)+' L/s'],[['Head H','हेड H'],X(nf(H)+' m')],[oE,X(nf(Pw/Bw*100)+' %')],[['Brake power','ब्रेक शक्ति'],X(nf(B)+' kW')]],
+  res:[[['Euler head (before losses)','ऑयलर हेड (हानि से पहले)'],X(nf(Hth)+' m')],[hE,X(nf(H/Hth*100)+' %')],[nS,X(nf(q.N*Math.sqrt(Q)/Math.pow(Math.abs(H),.75)))],[['Shut-off head','शट-ऑफ हेड'],nf(Ha(0))+' m'],[['NPSH available','उपलब्ध NPSH'],nf(Na)+' m'],[['NPSH required','आवश्यक NPSH'],X(nf(Nr)+' m')],[['Impeller tip speed U2','इम्पेलर टिप गति U2'],nf(U2)+' m/s']],
+  en:Q>0?[[['Useful water power','उपयोगी जल शक्ति'],Pw],[['Mechanical loss','यांत्रिक हानि'],Bw*(1-em)],[['Hydraulic loss in the pump','पंप में हाइड्रोलिक हानि'],RHO*G*Q*(Hth-H)],[['Internal leakage','आंतरिक रिसाव'],Bw*em*(1-ev)]]:null,
+  warn:w,bad:!Q,cav,tri:[[['Outlet triangle','आउटलेट त्रिभुज'],{U:U2,Vw:Vw2,Vf:Vf2},'₂']],Q,H,xs,Ha,Hy,eff,BP,Qm,Pw,Bw};}
+
+/* ---------- reciprocating pump ---------- */
+function rp(q){
+ const om=2*PI*q.N/60,r=q.L/2,A=PI*q.D*q.D/4,k=q.dbl?2:1,Qt=k*A*q.L*q.N/60,Q=Qt*(1-q.sl/100),f=q.air?.1:1,Ha=10.33,w=[];
+ const has=f*q.ls/G*(A/(PI/4*q.ds*q.ds))*om*om*r,had=f*q.ld/G*(A/(PI/4*q.dd*q.dd))*om*om*r,sepM=Ha-q.hs-has;
+ if(sepM<2.5)w.push(['Separation risk: absolute head at the start of the suction stroke works out to '+nf(sepM)+' m of water, below about 2.5 m. Fit an air vessel, shorten the suction pipe or lower hs.','पृथक्करण का खतरा: सक्शन स्ट्रोक की शुरुआत में निरपेक्ष हेड '+nf(sepM)+' m आता है, जो लगभग 2.5 m से कम है। एयर वेसल लगाएँ, सक्शन पाइप छोटा करें या hs घटाएँ।']);
+ const P=RHO*G*Q*(q.hs+q.hd)/1e3;
+ return{key:[[['Actual discharge','वास्तविक डिस्चार्ज'],nf(Q*1000)+' L/s'],[['Water power','जल शक्ति'],nf(P)+' kW'],[['Shaft power (80 % assumed)','शाफ्ट शक्ति (80 % मानी गई)'],nf(P/.8)+' kW'],[['Abs. head, start of suction','निरपेक्ष हेड, सक्शन की शुरुआत'],nf(sepM)+' m']],
+  res:[[['Theoretical discharge','सैद्धांतिक डिस्चार्ज'],nf(Qt*1000)+' L/s'],[['Slip','स्लिप'],nf(q.sl)+' %'],[['Suction acceleration head','सक्शन त्वरण हेड'],nf(has)+' m'],[['Delivery acceleration head','डिलीवरी त्वरण हेड'],nf(had)+' m']],
+  en:[[['Useful water power','उपयोगी जल शक्ति'],P*1e3],[['All losses (assumed 20 %)','सभी हानियाँ (20 % मानी गईं)'],P/.8*.2*1e3]],
+  warn:w,has,had,Ha,sepM,Q,P};}
+const calc=(q,k)=>k=='cpump'?cp(q):k=='rpump'?rp(q):turb(q,k);
+/* ---------- animated machines (drawn on a 700 x 420 plan) ---------- */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let playing=!calm,rot=.6,fl=0,suc=0,del=0,last=0;
+const K={case:'#17606e',edge:'#7fb3bd',steel:'#cfdde0',mid:'#8aa9b1',dark:'#3d6b76',wat:'#4fd0ee',wd:'#1c8fae',run:'#ff7a33',rd:'#b8460f',ink:'#f2fbfc',bg:'#063a45'};
+function anim(ts){requestAnimationFrame(anim);const dt=Math.min(.05,(ts-last)/1e3||0);last=ts;
+ const sN=M[cur].s.find(x=>x.k=='N'),v=playing?dt*(1+4*(p.N-sN.mn)/(sN.mx-sN.mn)):0;rot+=v;
+ const sQ=M[cur].s.find(x=>x.k=='Q'),fq=sQ?(p.Q-sQ.mn)/(sQ.mx-sQ.mn):cur=='cpump'?R0.Q/R0.Qm:.4;if(playing&&!(cur=='cpump'&&!R0.Q))fl+=dt*(.12+.3*fq);
+ const cv=$('cv'),[c,w]=fit(cv);if(!w)return;const s=w/700;c.scale(s,s);c.lineCap='round';c.lineJoin='round';const f=Math.min(24,Math.max(15,13/s));
+ const lab=(tx,x,y,ax,ay,al='left')=>{c.font=`600 ${f}px Mukta,sans-serif`;c.textAlign=al;c.textBaseline='middle';c.strokeStyle=K.edge;c.lineWidth=1.3;const m=c.measureText(t(tx)).width+8;c.beginPath();c.moveTo(al=='left'?x+m:x-m,y);c.lineTo(ax,ay);c.stroke();c.beginPath();c.arc(ax,ay,3.5,0,7);c.fillStyle=K.ink;c.fill();c.fillText(t(tx),x,y)};
+ const path=(d,fill,st,lw=2)=>{c.beginPath();d();if(fill){c.fillStyle=fill;c.fill()}if(st){c.strokeStyle=st;c.lineWidth=lw;c.stroke()}};
+ const circ=(x,y,r,a,b,l)=>path(()=>c.arc(x,y,r,0,7),a,b,l);
+ const arrow=(x,y,r,a0,a1)=>{path(()=>c.arc(x,y,r,a0,a1,a1<a0),null,K.ink,2.5);const d=a1>a0?1:-1,ex=x+r*Math.cos(a1),ey=y+r*Math.sin(a1),h=a1+d*PI/2;path(()=>{c.moveTo(ex+9*Math.cos(h),ey+9*Math.sin(h));c.lineTo(ex+7*Math.cos(h+2.2),ey+7*Math.sin(h+2.2));c.lineTo(ex+7*Math.cos(h-2.2),ey+7*Math.sin(h-2.2))},K.ink)};
+ const drop=(x,y,r=3.2)=>{c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+
+ if(cur=='pelton'){const cx=360,cy=170,R=118,jy=cy+R;
+  path(()=>{c.moveTo(190,360);c.lineTo(190,170);c.arc(cx,cy,170,PI,0);c.lineTo(530,360)},K.case,K.edge,5);
+  path(()=>{c.rect(150,372,420,34)},K.wd);path(()=>{for(let x=150;x<=570;x+=10)c.lineTo(x,372+3*Math.sin(x*.06+fl*20))},null,K.wat,3);
+  const jw=7+12*Math.sqrt((p.Q-.2)/3.8);
+  if(!R0.bad||1){c.fillStyle=K.wat;c.globalAlpha=.85;for(let i=0;i<46;i++){const u=(fl*2.2+i/46)%1,k=(i*37%17)/17-.5,vx=70+k*110;drop(cx+20+k*40+vx*u,jy+14+u*u*78+k*8,2.6+k)}c.globalAlpha=1}
+  path(()=>{c.moveTo(0,jy-40);c.lineTo(120,jy-40);c.lineTo(212,jy-jw/2-3);c.lineTo(212,jy+jw/2+3);c.lineTo(120,jy+40);c.lineTo(0,jy+40)},K.mid,K.steel,3);
+  path(()=>{c.moveTo(0,jy-29);c.lineTo(116,jy-29);c.lineTo(212,jy-jw/2);c.lineTo(212,jy+jw/2);c.lineTo(116,jy+29);c.lineTo(0,jy+29)},K.wd);
+  const sp=196-(jw-7)*2.4;path(()=>{c.moveTo(0,jy-5);c.lineTo(sp-70,jy-5);c.quadraticCurveTo(sp-45,jy-15,sp,jy);c.quadraticCurveTo(sp-45,jy+15,sp-70,jy+5);c.lineTo(0,jy+5)},K.steel);
+  c.fillStyle=K.wat;c.fillRect(210,jy-jw/2,cx-206,jw);c.strokeStyle='#d8f6fd';c.lineWidth=1.5;c.setLineDash([22,16]);c.lineDashOffset=-fl*500;c.beginPath();c.moveTo(212,jy-jw/5);c.lineTo(cx,jy-jw/5);c.moveTo(212,jy+jw/4);c.lineTo(cx-8,jy+jw/4);c.stroke();c.setLineDash([]);
+  circ(cx,cy,R-16,K.dark,K.mid,4);circ(cx,cy,R-44,null,K.mid,2);
+  for(let i=0;i<20;i++){c.save();c.translate(cx,cy);c.rotate(-rot+i*PI/10);path(()=>{c.moveTo(R-20,3);c.lineTo(R-14,-3)},null,K.mid,6);path(()=>{c.moveTo(R-19,6);c.bezierCurveTo(R-16,-15,R+16,-15,R+19,6);c.bezierCurveTo(R+10,-4,R-10,-4,R-19,6)},K.run,K.rd,1.5);c.restore()}
+  for(let i=0;i<6;i++){c.save();c.translate(cx,cy);c.rotate(-rot+i*PI/3);circ(52,0,9,K.case,K.mid,2);c.restore()}
+  circ(cx,cy,22,K.steel,K.mid,3);circ(cx,cy,9,K.dark);arrow(cx,cy,36,-.4,-2.4);
+  lab(['Nozzle and spear','नोज़ल और स्पीयर'],14,jy-75,110,jy-30);lab(['Bucket','बकेट'],686,70,cx+R*.8,cy-R*.62,'right');lab(['Runner','रनर'],686,170,cx+76,cy+20,'right');lab(['Tailrace','टेलरेस'],686,340,545,384,'right')}
+
+ else if(cur=='francis'){const cx=370,cy=218,ri=140;
+  const Ro=u=>202-52*u;path(()=>{c.moveTo(0,cy-202);c.lineTo(cx,cy-202);for(let i=0;i<=56;i++){const a=-PI/2+i/60*2*PI,r=Ro(i/60);c.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}c.lineTo(0,cy-139)},K.wd,K.steel,6);
+  circ(cx,cy,ri,'#12778f');const al=p.a1*DR,re=Math.max(34,Math.min(80,92*p.D2/p.D1));
+  c.fillStyle='#bdf0fb';for(let i=0;i<22;i++){const u=(fl*.7+i/22)%1;drop(u*cx,cy-196+((i*7)%11)*4.6,2.6)}
+  for(let i=0;i<54;i++){const u=(fl*.55+i*.6180339)%1,a0=i*2*PI/54*3,r=172-(172-re*.6)*u,an=a0+(1-u)*-1.1+u*1.3;if(r<Ro(((an+PI/2)%(2*PI)+2*PI)%(2*PI)/(2*PI))-6)drop(cx+r*Math.cos(an),cy+r*Math.sin(an),2.6)}
+  for(let i=0;i<18;i++){const a=i*PI/9;c.save();c.translate(cx+122*Math.cos(a),cy+122*Math.sin(a));c.rotate(a+PI/2+al);path(()=>{c.moveTo(-19,0);c.quadraticCurveTo(-13,-7,20,0);c.quadraticCurveTo(-13,7,-19,0)},K.steel,K.dark,1);circ(0,0,2,K.dark);c.restore()}
+  c.save();c.translate(cx,cy);c.rotate(rot);circ(0,0,96,'rgba(184,70,15,.35)',K.rd,2);for(let i=0;i<13;i++){c.rotate(2*PI/13);path(()=>{c.moveTo(96,0);c.quadraticCurveTo(70,4,re*.75,-re*.62);c.quadraticCurveTo(66,12,96,6)},K.run,K.run,2)}c.restore();
+  circ(cx,cy,re*.8,K.wd,K.wat,2);c.save();c.translate(cx,cy);c.rotate(rot*.8);for(let i=0;i<3;i++){c.rotate(2*PI/3);path(()=>c.arc(0,0,re*.55,0,1.3),null,'#bdf0fb',2)}c.restore();circ(cx,cy,13,K.steel,K.mid,3);arrow(cx,cy,24,-1.2,.9);
+  lab(['Spiral casing','स्पाइरल केसिंग'],14,cy-100,cx-151,cy-42);lab(['Guide vanes','गाइड वेन'],14,cy+60,cx-116,cy+36);lab(['Runner','रनर'],690,cy-160,cx+62,cy-58,'right');lab(['Draft tube','ड्राफ्ट ट्यूब'],690,cy+165,cx+18,cy+24,'right')}
+
+ else if(cur=='kaplan'){const cx=350,ry=236,R=122,h=44;
+  path(()=>{c.moveTo(30,60);c.lineTo(205,60);c.quadraticCurveTo(cx-R,70,cx-R,160);c.lineTo(cx-R,275);c.lineTo(cx-R-42,420);c.lineTo(cx+R+42,420);c.lineTo(cx+R,275);c.lineTo(cx+R,160);c.quadraticCurveTo(cx+R,70,495,60);c.lineTo(670,60);c.lineTo(670,170);c.lineTo(510,170);c.lineTo(510,420);c.lineTo(190,420);c.lineTo(190,170);c.lineTo(30,170)},K.case);
+  path(()=>{c.moveTo(30,64);c.lineTo(670,64);c.lineTo(670,136);c.lineTo(500,136);c.quadraticCurveTo(cx+R,140,cx+R,190);c.lineTo(cx+R,275);c.lineTo(cx+R+42,420);c.lineTo(cx-R-42,420);c.lineTo(cx-R,275);c.lineTo(cx-R,190);c.quadraticCurveTo(cx-R,140,200,136);c.lineTo(30,136)},K.wd,K.steel,4);
+  c.fillStyle='#bdf0fb';for(let i=0;i<72;i++){const u=(fl*.8+i/72*5)%1,sd=i%2?1:-1,k=((i*29)%23)/23;let x,y;if(u<.35){x=cx+sd*(315-u/.35*(255-k*70));y=74+k*50}else{const z=(u-.35)/.65,rr=(60+k*52)*(z>.55?1+(z-.55)*.7:1);y=74+k*50+(z)*(346-k*50);x=cx+sd*rr+(z>.02&&z<.45?Math.sin(rot*2+i)*8:0)}drop(x,y,2.6)}
+  const al=p.a1*DR;for(const sd of[-1,1])for(let j=0;j<2;j++){c.save();c.translate(cx+sd*(172+j*44),100);const w2=5+15*Math.sin(al);path(()=>c.rect(-w2,-35,2*w2,70),K.steel,K.dark,1.5);path(()=>{c.moveTo(0,-46);c.lineTo(0,46)},null,K.mid,4);c.restore()}
+  const B=[];for(let i=0;i<5;i++){const a=rot+i*2*PI/5;B.push([Math.sin(a),a])}B.sort((a,b)=>a[0]-b[0]);
+  const bl=([z,a])=>{const P=(r,d,y)=>[cx+r*Math.cos(a+d),ry+y+r*.2*Math.sin(a+d)];path(()=>{c.moveTo(...P(h,-.35,-15));c.lineTo(...P(R-5,-.42,-17));c.quadraticCurveTo(...P(R+1,0,2),...P(R-5,.42,18));c.lineTo(...P(h,.35,14))},z>0?K.run:K.rd,'#8a330a',1.5)};
+  B.filter(b=>b[0]<=0).forEach(bl);path(()=>c.rect(cx-13,0,26,190),K.steel,K.mid,2);path(()=>{c.moveTo(cx-h,190);c.lineTo(cx+h,190);c.lineTo(cx+h,268);c.quadraticCurveTo(cx+h-6,310,cx,332);c.quadraticCurveTo(cx-h+6,310,cx-h,268)},K.mid,K.steel,2);path(()=>c.rect(cx-h+8,190,12,78),K.steel);B.filter(b=>b[0]>0).forEach(bl);
+  path(()=>c.ellipse(cx,34,34,9,0,.4,2.7),null,K.ink,2.5);path(()=>{c.moveTo(cx-40,34);c.lineTo(cx-25,33);c.lineTo(cx-33,46)},K.ink);
+  lab(['Shaft','शाफ्ट'],480,22,cx+13,16,'right');lab(['Guide vanes','गाइड वेन'],20,28,cx-216,70);lab(['Adjustable blades','समायोज्य ब्लेड'],14,250,cx-84,240);lab(['Hub','हब'],686,250,cx+h-6,262,'right');lab(['Draft tube','ड्राफ्ट ट्यूब'],686,360,cx+122,372,'right')}
+
+ else if(cur=='cpump'){const cx=375,cy=225,r1=Math.max(26,Math.min(66,104*p.D1/p.D2)),r2=104,Ro=u=>120+58*u;
+  path(()=>{c.moveTo(cx-120,cy);for(let i=0;i<=60;i++){const a=PI+i/60*2*PI,r=Ro(i/60);c.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}c.lineTo(cx-178,0);c.lineTo(cx-120,0)},K.wd,K.steel,7);circ(cx,cy,113,'#12778f');
+  c.save();c.translate(cx,cy);c.rotate(rot);circ(0,0,r2+3,'rgba(184,70,15,.35)',K.rd,2);
+  for(let i=0;i<7;i++){c.rotate(2*PI/7);path(()=>{let a=0;for(let k=0;k<=18;k++){const r=r1+(r2-r1)*k/18,b=(58+(p.B-58)*Math.sqrt(k/18))*DR;if(k)a-=(r2-r1)/18/r/Math.tan(b);c.lineTo(r*Math.cos(a),r*Math.sin(a))}},null,K.run,6)}c.restore();
+  circ(cx,cy,r1,K.wd,K.wat,2);
+  if(R0.Q>0){c.fillStyle='#bdf0fb';for(let i=0;i<60;i++){const u=(fl*.8+i*.6180339)%1,r=r1*.5+(r2+8-r1*.5)*u,an=((i*37)%60)*PI/30+rot*.5*u+u*.6;drop(cx+r*Math.cos(an),cy+r*Math.sin(an),2.5)}
+   for(let i=0;i<34;i++){const u=(fl*.5+i/34)%1,k=((i*13)%9)/9,a=PI+u*2*PI,r=117+k*(Ro(u)-124);drop(cx+r*Math.cos(a),cy+r*Math.sin(a),2.6)}for(let i=0;i<14;i++){const u=(fl*1.2+i/14)%1;drop(cx-172+((i*5)%9)*5.6,cy*(1-u),2.6)}}
+  if(R0.cav){for(let i=0;i<26;i++){const a=i*2.4+rot,r=r1*(.65+.55*((i*7)%10)/10);circ(cx+r*Math.cos(a),cy+r*Math.sin(a),3+3*Math.abs(Math.sin(rot*3+i)),'rgba(255,255,255,.55)','#fff',1.2)}}
+  circ(cx,cy,14,K.steel,K.mid,3);arrow(cx,cy,24,-1.2,.9);
+  lab(['Delivery','डिलीवरी'],14,36,cx-150,46);lab(['Volute casing','वोल्यूट केसिंग'],14,cy+130,cx-118,cy+95);lab(['Impeller','इम्पेलर'],690,70,cx+66,cy-68,'right');lab(R0.cav?['Vapour bubbles at the eye','आई पर वाष्प के बुलबुले']:['Eye (suction)','आई (सक्शन)'],690,cy+175,cx+r1*.7,cy+r1*.5,'right')}
+
+ else{const ox=120,oy=205,r=52,l=165,y0=150,y1=260,xl=332,xr=560,q=Math.sin(rot),pos=r*Math.cos(rot)+Math.sqrt(l*l-r*r*q*q),x=ox+pos+138;
+  const vel=-q,out=vel>0,air=p.air,d2=p.dbl;/* out: piston moves right, right chamber delivers */
+  const wS=v*(d2?Math.abs(q):Math.max(0,-vel)),wD=v*(d2?Math.abs(q):Math.max(0,vel)),mean=v*(d2?.64:.32);suc+=air?mean:wS;del+=air?mean:wD;
+  const pipe=(d,a,b)=>{path(d,null,K.steel,b);path(d,null,K.wd,a)};
+  path(()=>c.rect(360,366,300,48),K.wd);path(()=>{for(let u=360;u<=660;u+=10)c.lineTo(u,366+2*Math.sin(u*.08+fl*12))},null,K.wat,3);
+  const Sp=()=>{c.moveTo(530,396);c.lineTo(530,y1)},Dp=()=>{c.moveTo(530,y0);c.lineTo(530,62);c.lineTo(700,62)};c.lineCap='butt';
+  if(d2){pipe(()=>{c.moveTo(530,318);c.lineTo(362,318);c.lineTo(362,y1)},22,28);pipe(()=>{c.moveTo(530,92);c.lineTo(362,92);c.lineTo(362,y0)},22,28)}pipe(Sp,26,32);pipe(Dp,26,32);
+  if(air){for(const[X,Y,h]of[[600,62,1],[600,318,-1]]){if(h<0)pipe(()=>{c.moveTo(530,330);c.lineTo(600,330);c.lineTo(600,312)},14,20);path(()=>c.roundRect(X-26,h>0?4:262,52,50,16),K.wd,K.steel,3);path(()=>c.roundRect(X-24,h>0?6:264,48,22,12),'#dff3f7')}}
+  c.lineCap='round';c.fillStyle='#bdf0fb';for(let i=0;i<7;i++){const u=(suc*.12+i/7)%1;drop(525+(i%3)*5,396-u*136,3)}for(let i=0;i<13;i++){const u=(del*.09+i/13)%1*258;u<88?drop(525+(i%3)*5,y0-u,3):drop(530+u-88,57+(i%3)*5,3)}
+  path(()=>c.rect(xl,y0,xr-xl,y1-y0),K.case,K.steel,7);c.fillStyle=K.wd;c.fillRect(x+9,y0+4,xr-4-x-9,y1-y0-8);if(d2)c.fillRect(xl+4,y0+4,x-9-xl-4,y1-y0-8);
+  path(()=>{c.moveTo(ox+pos,oy);c.lineTo(x,oy)},null,K.steel,9);path(()=>c.rect(x-9,y0+5,18,y1-y0-10),K.run,K.rd,2);
+  path(()=>c.rect(ox+pos-16,oy-17,32,34),K.mid,K.steel,2);circ(ox,oy,r+16,K.dark,K.mid,4);circ(ox,oy,r,null,K.edge,1.2);path(()=>{c.moveTo(ox+r*Math.cos(rot),oy+r*q);c.lineTo(ox+pos,oy)},null,K.steel,10);circ(ox+r*Math.cos(rot),oy+r*q,8,K.run,K.rd,2);circ(ox,oy,10,K.steel);
+  const val=(X,Y,o)=>{c.save();c.translate(X-15,Y);c.rotate(o?-.75:0);path(()=>{c.moveTo(0,0);c.lineTo(30,0)},null,o?'#8df0a8':'#ffd9c7',6);c.restore()};val(530,y0,out);val(530,y1,!out);if(d2){val(362,y0,!out);val(362,y1,out)}
+  lab(['Crank','क्रैंक'],14,100,ox-20,oy-r-14);lab(['Piston','पिस्टन'],210,46,x,y0+30);lab(['Delivery valve','डिलीवरी वाल्व'],696,y0-30,546,y0-2,'right');lab(['Suction valve','सक्शन वाल्व'],696,y1-15,546,y1-2,'right');lab(['Sump','सम्प'],270,388,385,390)}
+}
+/* ---------- theory ---------- */
+const AS=['<p><b>Check ranges and constants against your prescribed textbook.</b> Typical head and specific-speed ranges differ between books, so none are fixed here.</p>','<p><b>सीमाएँ और स्थिरांक अपनी निर्धारित पुस्तक से मिला लें।</b> हेड और विशिष्ट गति की सामान्य सीमाएँ पुस्तकों में अलग-अलग होती हैं, इसलिए यहाँ कोई सीमा तय नहीं की गई है।</p>'];
+const TTT=['Hydraulic power <code>P = ρgQH</code>. Specific speed <code>Ns = N√P / H^1.25</code> with N in rpm, P in kW, H in m. Shaft power = ρ·Q·(1−volumetric loss)·w·(1−mechanical loss).','हाइड्रोलिक शक्ति <code>P = ρgQH</code>। विशिष्ट गति <code>Ns = N√P / H^1.25</code>, जहाँ N rpm में, P kW में और H m में है। शाफ्ट शक्ति = ρ·Q·(1−आयतनिक हानि)·w·(1−यांत्रिक हानि)।'];
+const TT=(e,a,z=TTT)=>[0,1].map(i=>`<p>${e[i]}</p><p><b>${['Assumptions in this model:','इस मॉडल की मान्यताएँ:'][i]}</b> ${a[i]}</p><p>${z[i]}</p>${AS[i]}`);
+const TH={
+pelton:TT(['Impulse turbine. Jet speed <code>V1 = Cv√(2gH)</code>. Work per kg <code>w = U(V1−U)(1 + k·cosφ)</code>, where φ is the bucket exit angle. The work formula is highest at U/V1 = 0.5.</p><p><b>Why real wheels run at about 0.45 to 0.48:</b> the formula leaves out windage (air drag on the wheel) and other losses that grow with wheel speed. These losses move the best speed a little below 0.5. Bucket friction alone does not explain it: a constant k lowers the work at every speed, but the peak stays at 0.5. This simulator does not model the speed-dependent losses, so its best speed ratio stays at 0.5.</p><p><b>Check which ratio is meant:</b> some books use <code>U/√(2gH)</code> instead of U/V1. Its ideal value is <code>0.5·Cv</code>, about 0.49 for Cv = 0.98.',
+'आवेग (इम्पल्स) टरबाइन। जेट गति <code>V1 = Cv√(2gH)</code>। प्रति kg कार्य <code>w = U(V1−U)(1 + k·cosφ)</code>, जहाँ φ बकेट का निकास कोण है। कार्य का सूत्र U/V1 = 0.5 पर अधिकतम होता है।</p><p><b>असली व्हील लगभग 0.45 से 0.48 पर क्यों चलते हैं:</b> सूत्र में विंडेज (व्हील पर हवा का प्रतिरोध) और गति के साथ बढ़ने वाली अन्य हानियाँ शामिल नहीं हैं। ये हानियाँ सर्वोत्तम गति को 0.5 से थोड़ा नीचे ले आती हैं। केवल बकेट घर्षण इसका कारण नहीं है: स्थिर k हर गति पर कार्य घटाता है, पर शिखर 0.5 पर ही रहता है। यह सिमुलेटर गति पर निर्भर हानियाँ नहीं लेता, इसलिए इसमें सर्वोत्तम अनुपात 0.5 ही रहता है।</p><p><b>देख लें कि कौन सा अनुपात पूछा गया है:</b> कुछ पुस्तकें U/V1 की जगह <code>U/√(2gH)</code> लेती हैं। इसका आदर्श मान <code>0.5·Cv</code> है, यानी Cv = 0.98 के लिए लगभग 0.49।'],
+['Cv = 0.98 and bucket friction factor k = 0.95. A single jet. Exit energy is computed from the outlet triangle.','Cv = 0.98 और बकेट घर्षण गुणांक k = 0.95। एक ही जेट। निकास ऊर्जा आउटलेट त्रिभुज से निकाली गई है।']),
+francis:TT(['Inward flow reaction turbine. Euler equation <code>w = U1·Vw1 − U2·Vw2</code>. Here the exit is taken with no whirl, so <code>w = U1·Vw1</code>, with <code>Vw1 = Vf1 / tanα1</code> and <code>Vf1 = Q / (πD1B1)</code>, where Q is the flow after leakage. The blade angle β1 is found from the inlet triangle.','अंतर्मुखी प्रवाह वाली रिएक्शन टरबाइन। ऑयलर समीकरण <code>w = U1·Vw1 − U2·Vw2</code>। यहाँ निकास पर व्हर्ल शून्य माना है, इसलिए <code>w = U1·Vw1</code>, जहाँ <code>Vw1 = Vf1 / tanα1</code> और <code>Vf1 = Q / (πD1B1)</code>, और Q रिसाव घटाने के बाद का प्रवाह है। ब्लेड कोण β1 इनलेट त्रिभुज से मिलता है।'],
+['Runner inlet width B1 = 0.1·D1. Exit area = π·D2²/4. Hydraulic efficiency is w/gH. The model warns if w plus exit energy is more than gH.','रनर इनलेट चौड़ाई B1 = 0.1·D1। निकास क्षेत्रफल = π·D2²/4। हाइड्रोलिक दक्षता w/gH है। यदि w और निकास ऊर्जा का योग gH से अधिक हो तो मॉडल चेतावनी देता है।']),
+kaplan:TT(['Axial flow reaction turbine. Same Euler equation. Axial flow gives U1 = U2 at the mean diameter. With no exit whirl, <code>w = U·Vw1</code> and Vf is constant through the runner.','अक्षीय प्रवाह वाली रिएक्शन टरबाइन। ऑयलर समीकरण वही है। अक्षीय प्रवाह के कारण माध्य व्यास पर U1 = U2 होता है। निकास पर व्हर्ल शून्य होने से <code>w = U·Vw1</code>, और रनर में Vf स्थिर रहता है।'],
+['Hub diameter = 0.4 of tip diameter, mean diameter = 0.7 D. Blades are not adjusted in this model.','हब व्यास = टिप व्यास का 0.4, माध्य व्यास = 0.7 D। इस मॉडल में ब्लेड समायोजित नहीं होते।']),
+cpump:TT(['Euler head <code>Hth = U2·Vw2 / g</code> with <code>Vw2 = σU2 − Vf2·cotβ2</code>. The actual head also loses an amount that grows with Q². The pump runs where its head curve meets the system curve <code>H = Hs + K·Q²</code>. NPSH available = atmospheric head − vapour pressure head − suction lift − suction loss.','ऑयलर हेड <code>Hth = U2·Vw2 / g</code>, जहाँ <code>Vw2 = σU2 − Vf2·cotβ2</code>। वास्तविक हेड में Q² के साथ बढ़ने वाली हानि भी घटती है। पंप वहाँ चलता है जहाँ उसका हेड वक्र सिस्टम वक्र <code>H = Hs + K·Q²</code> से मिलता है। उपलब्ध NPSH = वायुमंडलीय हेड − वाष्प दाब हेड − सक्शन लिफ्ट − सक्शन हानि।'],
+['Slip factor σ = 0.85, radial entry, mechanical efficiency 0.95, volumetric efficiency 0.96, suction loss 100·Q² m. Vapour pressure comes from the Antoine equation for water. NPSH required is an approximate eye-velocity estimate, not a manufacturer value. Hs is the total static head of the system; the suction lift entered separately is used only for NPSH.','स्लिप फैक्टर σ = 0.85, रेडियल प्रवेश, यांत्रिक दक्षता 0.95, आयतनिक दक्षता 0.96, सक्शन हानि 100·Q² m। वाष्प दाब पानी के एंटोनी समीकरण से लिया है। आवश्यक NPSH आई के वेग पर आधारित अनुमान है, निर्माता का मान नहीं। Hs सिस्टम का कुल स्टैटिक हेड है; अलग से दी गई सक्शन लिफ्ट केवल NPSH में काम आती है।'],
+['Water power <code>ρgQH</code>. Brake power = ρg(Q/ηv)·Hth/ηm. Specific speed <code>Ns = N√Q / H^0.75</code> with N in rpm, Q in m³/s and H in m (SI form; other books use other units, so state the units you use).','जल शक्ति <code>ρgQH</code>। ब्रेक शक्ति = ρg(Q/ηv)·Hth/ηm। विशिष्ट गति <code>Ns = N√Q / H^0.75</code>, जहाँ N rpm में, Q m³/s में और H m में है (SI रूप; दूसरी पुस्तकों में इकाइयाँ अलग हो सकती हैं, इसलिए अपनी इकाइयाँ लिखें)।']),
+rpump:TT(['Theoretical discharge <code>Q = A·L·N/60</code> (twice for double acting). Slip = (Qth − Qact)/Qth. Acceleration head at the end of a stroke <code>ha = (l/g)(A/a)ω²r</code>, with r = L/2. Air vessels are assumed to cut the accelerating pipe length to 10 % of the pipe length.','सैद्धांतिक डिस्चार्ज <code>Q = A·L·N/60</code> (डबल एक्टिंग में दोगुना)। स्लिप = (Qth − Qact)/Qth। स्ट्रोक के सिरे पर त्वरण हेड <code>ha = (l/g)(A/a)ω²r</code>, जहाँ r = L/2। माना है कि एयर वेसल त्वरित होने वाली पाइप लंबाई को 10 % कर देते हैं।'],
+['Simple harmonic piston motion. Separation limit 2.5 m of water absolute. Atmospheric head 10.33 m. Piston rod area is ignored. Friction heads are not included.','पिस्टन की सरल आवर्त गति। पृथक्करण सीमा 2.5 m जल (निरपेक्ष)। वायुमंडलीय हेड 10.33 m। पिस्टन रॉड का क्षेत्रफल नहीं लिया गया। घर्षण हेड शामिल नहीं हैं।'],
+['Water power <code>ρgQ(hs + hd)</code> using static heads only. Shaft power assumes 80 % overall efficiency.','जल शक्ति <code>ρgQ(hs + hd)</code>, केवल स्टैटिक हेड से। शाफ्ट शक्ति 80 % कुल दक्षता मानकर निकाली है।'])};
+
+/* ---------- line chart (SVG) ---------- */
+const nice=(a,b,n=5)=>{const r=(b-a)/n||1,m=10**Math.floor(Math.log10(r)),s=[1,2,2.5,5,10].find(k=>k*m>=r)*m,o=[];for(let v=Math.floor(a/s)*s;v<b+s*.999;v+=s)o.push(+v.toPrecision(10));return o};
+const tk=v=>String(+v.toPrecision(4));
+let charts=[];
+function chart(host,o){const d=document.createElement('div');d.className='ch';const Sr=o.s;
+ d.innerHTML=`<h3>${t(o.t)}</h3><div class="lg">${Sr.filter(s=>s.n&&(Sr.length>1)).map(s=>`<span><i style="border-color:${s.c};${s.d?'border-top-style:dashed':''}"></i>${t(s.n)}</span>`).join('')}</div><svg role="img" aria-label="${t(o.t)}"></svg><div class="tip" hidden></div>`;host.append(d);
+ const sv=d.querySelector('svg'),tip=d.querySelector('.tip');let X0,X1,px,W;
+ const draw=()=>{W=sv.clientWidth;if(!W)return;const H=250,L=50,R=14,Tp=10,B=44,ax=Sr.flatMap(s=>s.x),ay=Sr.flatMap(s=>s.y.filter(v=>v!=null));
+  X0=Math.min(...ax);X1=Math.max(...ax);const yt=nice(Math.min(0,...ay),Math.max(...ay),4),y0=yt[0],y1=yt.at(-1),xt=nice(X0,X1,5).filter(v=>v>=X0-1e-9&&v<=X1+1e-9);
+  px=v=>L+(v-X0)/(X1-X0||1)*(W-L-R);const py=v=>H-B-(v-y0)/(y1-y0||1)*(H-B-Tp);
+  sv.innerHTML=yt.map(v=>`<line x1="${L}" x2="${W-R}" y1="${py(v)}" y2="${py(v)}" stroke="var(--${v==0?'mu':'ln'})"/><text x="${L-8}" y="${py(v)+4}" text-anchor="end">${tk(v)}</text>`).join('')+xt.map(v=>`<text x="${px(v)}" y="${H-B+18}" text-anchor="middle">${tk(v)}</text>`).join('')+`<text x="${(L+W-R)/2}" y="${H-5}" text-anchor="middle">${t(o.xl)}</text>`+
+  Sr.map(s=>{let on=0;return`<path fill="none" stroke="${s.c}" stroke-width="2" ${s.d?'stroke-dasharray="6 5"':''} d="${s.x.map((x,i)=>s.y[i]==null?(on=0,''):(on?'L':(on=1,'M'))+px(x).toFixed(1)+' '+py(s.y[i]).toFixed(1)).join('')}"/>`}).join('')+
+  (o.m?`<circle cx="${px(o.m[0])}" cy="${py(o.m[1])}" r="6" fill="var(--s2)" stroke="var(--band)" stroke-width="2"/>`:'')+'<line class="x" y1="10" y2="206" stroke="var(--mu)" visibility="hidden"/>'};
+ if(!o.nohover){sv.onpointermove=e=>{const r=sv.getBoundingClientRect(),v=X0+(e.clientX-r.left-50)/(W-64)*(X1-X0),xs=Sr[0].x;let j=0;xs.forEach((x,i)=>{if(Math.abs(x-v)<Math.abs(xs[j]-v))j=i});
+  const l=sv.querySelector('.x'),X=px(xs[j]);l.setAttribute('x1',X);l.setAttribute('x2',X);l.setAttribute('visibility','visible');
+  tip.innerHTML=[`${t(o.xl)}: ${nf(xs[j])}`,...Sr.filter(s=>s.n&&s.x.length==xs.length).map(s=>`${t(s.n)}: <b>${nf(s.y[j])}</b>`)].join('<br>');tip.hidden=false;tip.style.left=Math.max(0,Math.min(X+10,W-tip.offsetWidth))+'px'};
+  sv.onpointerleave=()=>{tip.hidden=true;sv.querySelector('.x').setAttribute('visibility','hidden')}}
+ draw();charts.push(draw)}
+
+/* ---------- velocity triangles ---------- */
+const css=n=>{const e=document.createElement('i');e.style.color=`var(--${n})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+function fit(cv){const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight,c=cv.getContext('2d');if(cv.width!=Math.round(w*r)||cv.height!=Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);return[c,w,h]}
+function drawTri(){const host=$('tri');if(cur=='rpump')return;const C={U:css('s2'),V:css('s1'),R:css('s3'),mu:css('mu'),bg:css('bg')},A=R0.tri;
+ A.forEach(([,q,sub],j)=>{const cv=host.children[j].querySelector('canvas'),[c,W,H]=fit(cv);if(!W)return;const{U,Vw,Vf}=q,x0=Math.min(0,U,Vw),x1=Math.max(0,U,Vw,.001),s=Math.min((W-190)/(x1-x0),(H-110)/Math.max(Vf,.001)),ox=(W-(x1-x0)*s)/2-x0*s,flat=Vf*s<30,by=flat?H/2+30:(H+Vf*s)/2+4,P=(x,y)=>[ox+x*s,by-y*s];
+  c.font='600 15px Mukta,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+  const txt=(l,x,y,col)=>{const m=c.measureText(l).width/2+3;x=Math.max(m,Math.min(W-m,x));c.lineWidth=5;c.strokeStyle=C.bg;c.strokeText(l,x,y);c.fillStyle=col;c.fillText(l,x,y)};
+  const vec=(a,b,col,dash)=>{const an=Math.atan2(b[1]-a[1],b[0]-a[0]),l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<2)return;c.strokeStyle=c.fillStyle=col;c.lineWidth=dash?1.5:3;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(...a);c.lineTo(b[0]-(dash?0:8*Math.cos(an)),b[1]-(dash?0:8*Math.sin(an)));c.stroke();c.setLineDash([]);if(!dash){c.beginPath();c.moveTo(...b);for(const k of[-.4,.4])c.lineTo(b[0]-13*Math.cos(an+k),b[1]-13*Math.sin(an+k));c.fill()}};
+  const nm=(l,v)=>l+sub+' = '+nf(v),V=Math.hypot(Vw,Vf),Vr=Math.hypot(Vw-U,Vf);
+  if(flat){/* nearly straight: draw the three vectors on separate lines */
+   const o=P(0,0),L=[[['V',V],[0,0],[Vw,Vf],C.V,-62],[['U',U],[0,0],[U,0],C.U,0],[['Vr',Vr],[U,0],[Vw,Vf],C.R,62]];
+   L.forEach(([n,a,b,col,dy])=>{const A1=P(...a),B1=P(...b);A1[1]+=dy;B1[1]+=dy;vec(A1,B1,col);txt(nm(...n),(A1[0]+B1[0])/2,Math.max(A1[1],B1[1])+18,col)});
+  }else{const O=P(0,0),u=P(U,0),v=P(Vw,Vf),g=[(O[0]+u[0]+v[0])/3,(O[1]+u[1]+v[1])/3];
+   vec(v,P(Vw,0),C.mu,1);vec(O,u,C.U);vec(O,v,C.V);vec(u,v,C.R);
+   txt(nm('U',U),(O[0]+u[0])/2,by+18,C.U);
+   const side=(a,b,l,col,f)=>{const mx=a[0]+(b[0]-a[0])*f,my=a[1]+(b[1]-a[1])*f,dx=mx-g[0],w=c.measureText(l).width/2+10;txt(l,mx+(dx<0?-w:w)*Math.min(1,Math.abs(b[1]-a[1])/(Math.abs(b[0]-a[0])+1)+.25),my-14,col)};
+   side(O,v,nm('V',V),C.V,.55);side(u,v,nm('Vr',Vr),C.R,.45)}
+  host.children[j].querySelector('p').textContent=`Vw${sub} = ${nf(Vw)} m/s,  Vf${sub} = ${nf(Vf)} m/s`})}
+
+/* ---------- render everything ---------- */
+function fill(){const r=R0,m=M[cur];charts=[];
+ $('msg').innerHTML=r.warn.length?r.warn.map(x=>`<div class="bad">${t(x)}</div>`).join(''):`<div>${t(T.ok)}</div>`;
+ const dl=a=>a.map(x=>`<div><dt>${t(x[0])}</dt><dd>${x[1]}</dd></div>`).join('');$('big').innerHTML=dl(r.key);$('all').innerHTML=dl(r.res);
+ const tb=!/pump/.test(cur);
+ $('enh').textContent=t(tb?['Where the energy goes','ऊर्जा कहाँ जाती है']:['Where the shaft power goes','शाफ्ट शक्ति कहाँ जाती है']);
+ $('enp').textContent=t(!r.en?['No energy split is shown because this operating point cannot run as set.','यह ऑपरेटिंग पॉइंट ऐसे नहीं चल सकता, इसलिए ऊर्जा का बँटवारा नहीं दिखाया गया है।']:tb?['Share of the hydraulic power ρgQH.','हाइड्रोलिक शक्ति ρgQH का हिस्सा।']:['Share of the power given to the pump shaft.','पंप शाफ्ट को दी गई शक्ति का हिस्सा।']);
+ const cl=['var(--s2)','var(--s1)','color-mix(in oklab,var(--s1) 70%,var(--band))','color-mix(in oklab,var(--s1) 45%,var(--band))','color-mix(in oklab,var(--s1) 25%,var(--band))'],sum=(r.en||[]).reduce((a,x)=>a+x[1],0);
+ $('en').hidden=$('enl').hidden=!r.en;$('en').style.display=r.en?'':'none';
+ $('en').innerHTML=(r.en||[]).map((x,i)=>`<i style="flex:${x[1]/sum} 0 0;background:${cl[i]}"></i>`).join('');$('en').setAttribute('aria-label',(r.en||[]).map(x=>t(x[0])+' '+nf(x[1]/sum*100)+' %').join(', '));
+ $('enl').innerHTML=(r.en||[]).map((x,i)=>`<div><dt><i style="background:${cl[i]}"></i>${t(x[0])}</dt><dd>${nf(x[1]/sum*100)} %</dd></div>`).join('');
+
+ const c1='var(--s1)',c2='var(--s2)',c3='var(--mu)',q=p,tri=$('tri');
+ if(cur=='rpump'){$('trih').textContent=t(['Indicator diagram','इंडिकेटर डायग्राम']);$('trip').textContent=t(['Absolute head in the cylinder against piston position. Acceleration head is largest at the ends of the stroke. If the suction line falls below the separation limit, the water can separate.','पिस्टन की स्थिति के साथ सिलेंडर में निरपेक्ष हेड। त्वरण हेड स्ट्रोक के सिरों पर सबसे अधिक होता है। सक्शन रेखा पृथक्करण सीमा से नीचे जाए तो जल स्तंभ टूट सकता है।']);
+  tri.innerHTML='';const Hd=r.Ha+q.hd,Hs=r.Ha-q.hs,L=q.L,a=[0,L];
+  chart(tri,{t:['Absolute head (m of water)','निरपेक्ष हेड (m जल)'],xl:['Piston position from start of stroke (m)','स्ट्रोक की शुरुआत से पिस्टन की स्थिति (m)'],s:[{n:['Suction stroke','सक्शन स्ट्रोक'],x:a,y:[Hs-r.has,Hs+r.has],c:c1},{n:['Delivery stroke','डिलीवरी स्ट्रोक'],x:a,y:[Hd+r.had,Hd-r.had],c:c2},{n:['Separation limit 2.5 m','पृथक्करण सीमा 2.5 m'],x:a,y:[2.5,2.5],c:'var(--bad)',d:1},{n:['Atmosphere 10.33 m','वायुमंडल 10.33 m'],x:a,y:[r.Ha,r.Ha],c:c3,d:1},{x:[0,0],y:[Hs-r.has,Hd+r.had],c:c3},{x:[L,L],y:[Hs+r.has,Hd-r.had],c:c3}]})}
+ else{$('trih').textContent=t(['Velocity triangles','वेग त्रिभुज']);$('trip').textContent=t(cur=='cpump'?['Outlet triangle with slip: Vw2 = σU2 − Vf2·cotβ2, with σ = 0.85. The inlet is assumed to be radial. All in m/s.','स्लिप सहित आउटलेट त्रिभुज: Vw2 = σU2 − Vf2·cotβ2, जहाँ σ = 0.85। प्रवेश रेडियल माना है। सभी m/s में।']:cur=='pelton'?['At the inlet the jet moves along the bucket direction, so the triangle is a straight line. At the outlet the water leaves the bucket at angle φ. All in m/s.','इनलेट पर जेट बकेट की दिशा में ही चलता है, इसलिए त्रिभुज एक सीधी रेखा है। आउटलेट पर पानी बकेट से कोण φ पर निकलता है। सभी m/s में।']:['The outlet is assumed to have no whirl (Vw2 = 0). U is blade speed, V is water speed and Vr is water speed seen from the blade. All in m/s.','आउटलेट पर व्हर्ल शून्य माना है (Vw2 = 0)। U ब्लेड की गति, V पानी की गति और Vr ब्लेड से दिखने वाली पानी की गति है। सभी m/s में।']);
+  tri.innerHTML=r.tri.map(x=>`<div><h3>${t(x[0])}</h3><canvas role="img" aria-label="${t(x[0])}"></canvas><p class="note"></p></div>`).join('');drawTri()}
+
+ const cs=$('cs');cs.innerHTML='';let cols,rows=[],full;const col=i=>rows.map(w=>w[i]);
+ if(cur=='cpump'){$('chh').textContent=t(['Pump characteristics','पंप के अभिलक्षण वक्र']);$('chp').textContent=t(['The orange marker is the operating point, where the pump curve crosses the system curve.','नारंगी बिंदु ऑपरेटिंग पॉइंट है, जहाँ पंप वक्र सिस्टम वक्र को काटता है।']);
+  rows=r.xs.map(x=>[x*1e3,r.Ha(x),r.Hy(x),r.eff(x),r.BP(x)]).filter(w=>w[1]>=0);cols=['Q (L/s)','H pump (m)','H system (m)','η (%)','P brake (kW)'];const xl=['Flow Q (L/s)','प्रवाह Q (L/s)'],k=r.Q>0,top=Math.max(...col(1))*1.4;
+  chart(cs,{t:['Head (m)','हेड (m)'],xl,s:[{n:['Pump','पंप'],x:col(0),y:col(1),c:c1},{n:['System','सिस्टम'],x:col(0),y:col(2).map(v=>v>top?null:v),c:c3,d:1}],m:k&&[r.Q*1e3,r.H]});
+  chart(cs,{t:['Overall efficiency (%)','कुल दक्षता (%)'],xl,s:[{n:['Efficiency','दक्षता'],x:col(0),y:col(3),c:c1}],m:k&&[r.Q*1e3,r.eff(r.Q)]});
+  chart(cs,{t:['Brake power (kW)','ब्रेक शक्ति (kW)'],xl,s:[{n:['Power','शक्ति'],x:col(0),y:col(4),c:c1}],m:k&&[r.Q*1e3,r.BP(r.Q)]})}
+ else if(cur=='rpump'){$('chh').textContent=t(['Effect of crank speed','क्रैंक गति का प्रभाव']);$('chp').textContent=t(['Discharge is proportional to speed. The third chart shows where separation becomes a risk as speed rises.','डिस्चार्ज गति के समानुपाती है। तीसरा चार्ट दिखाता है कि गति बढ़ने पर पृथक्करण का खतरा कहाँ शुरू होता है।']);
+  for(let n=20;n<=120;n+=5){const z=rp({...q,N:n});rows.push([n,z.Q*1e3,z.P,z.sepM])}cols=['N (rpm)','Q (L/s)','P water (kW)','h suction abs. (m)'];const xl=['Crank speed N (rpm)','क्रैंक गति N (rpm)'];
+  chart(cs,{t:['Actual discharge (L/s)','वास्तविक डिस्चार्ज (L/s)'],xl,s:[{n:['Discharge','डिस्चार्ज'],x:col(0),y:col(1),c:c1}],m:[q.N,r.Q*1e3]});
+  chart(cs,{t:['Water power (kW)','जल शक्ति (kW)'],xl,s:[{n:['Power','शक्ति'],x:col(0),y:col(2),c:c1}],m:[q.N,r.P]});
+  chart(cs,{t:['Absolute head at start of suction (m)','सक्शन की शुरुआत में निरपेक्ष हेड (m)'],xl,s:[{n:['Head','हेड'],x:col(0),y:col(3),c:c1},{n:['Separation limit','पृथक्करण सीमा'],x:col(0),y:col(0).map(()=>2.5),c:'var(--bad)',d:1}],m:[q.N,r.sepM]})}
+ else if(cur=='pelton'){$('chh').textContent=t(['Effect of wheel speed at constant head','स्थिर हेड पर व्हील की गति का प्रभाव']);$('chp').textContent=t(['Calculated from the model by changing speed only. The peak is at U/V1 = 0.5 because windage is not modelled; real wheels peak at about 0.45 to 0.48.','केवल गति बदलकर मॉडल से निकाला गया। विंडेज शामिल न होने से शिखर U/V1 = 0.5 पर है; असली व्हील में यह लगभग 0.45 से 0.48 पर होता है।']);
+  const V1=.98*Math.sqrt(2*G*q.H),k=60/(PI*q.D1);for(let j=0;j<=20;j++){const n=j/20*V1*k,z=turb({...q,N:n},cur);rows.push([j/20,n,z.eta*100,z.Ps/1e3,n?z.Ps/(2*PI*n/60)/1e3:RHO*q.Q*(1-q.lv/100)*V1*(1+.95*Math.cos(q.phi*DR))*q.D1/2*(1-q.lm/100)/1e3])}
+  cols=['U/V1','N (rpm)','η (%)','P shaft (kW)','Torque (kN·m)'];const xl=['Speed ratio U/V1','गति अनुपात U/V1'],x=r.U1/V1,k2=!r.bad;
+  chart(cs,{t:['Overall efficiency (%)','कुल दक्षता (%)'],xl,s:[{n:['Efficiency','दक्षता'],x:col(0),y:col(2),c:c1}],m:k2&&[x,r.eta*100]});
+  chart(cs,{t:['Shaft power (kW)','शाफ्ट शक्ति (kW)'],xl,s:[{n:['Power','शक्ति'],x:col(0),y:col(3),c:c1}],m:k2&&[x,r.Ps/1e3]});
+  chart(cs,{t:['Shaft torque (kN·m)','शाफ्ट टॉर्क (kN·m)'],xl,s:[{n:['Torque','टॉर्क'],x:col(0),y:col(4),c:c1}],m:k2&&[x,r.Ps/(2*PI*q.N/60)/1e3]})}
+ else{$('chh').textContent=t(['The same turbine at other heads','वही टरबाइन, दूसरे हेड पर']);$('chp').textContent=t(['Similarity laws, not a measured test: N ∝ √H, Q ∝ √H, P ∝ H^1.5 at constant efficiency. Unit speed Nu and unit power Pu stay constant in the table.','यह समरूपता के नियमों से है, मापा हुआ परीक्षण नहीं: स्थिर दक्षता पर N ∝ √H, Q ∝ √H, P ∝ H^1.5। तालिका में यूनिट गति Nu और यूनिट शक्ति Pu स्थिर रहते हैं।']);
+  if(r.bad)cs.innerHTML=`<p>${t(['These curves appear once the operating point is consistent.','ऑपरेटिंग पॉइंट सही होने पर ये वक्र दिखेंगे।'])}</p>`;
+  else for(let j=0;j<=12;j++){const h=q.H*(.4+.1*j),f=Math.sqrt(h/q.H);rows.push([h,q.N*f,q.Q*f,r.Ps*f*f*f/1e3,q.N/Math.sqrt(q.H),r.Ps/1e3/Math.pow(q.H,1.5),r.eta*100])}
+  cols=['H (m)','N (rpm)','Q (m³/s)','P shaft (kW)','Nu = N/√H','Pu = P/H^1.5','η (%)'];const xl=['Net head H (m)','नेट हेड H (m)'];
+  if(!r.bad)[[3,['Shaft power (kW)','शाफ्ट शक्ति (kW)'],r.Ps/1e3],[1,['Speed (rpm)','गति (rpm)'],q.N],[2,['Discharge (m³/s)','डिस्चार्ज (m³/s)'],q.Q]].forEach(([i,n,v])=>chart(cs,{t:n,xl,s:[{n,x:col(0),y:col(i),c:c1}],m:[q.H,v]}))}
+ lab={cols,rows};const st=rows.length>30?4:1;
+ $('tb').innerHTML='<tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.filter((_,i)=>i%st==0).map(w=>'<tr>'+w.map(x=>'<td>'+nf(x)+'</td>').join('')+'</tr>').join('');$('csv').disabled=!rows.length;
+ $('try').querySelectorAll('button').forEach((b,i)=>{const o={...def(cur),...m.x[i][2]};b.setAttribute('aria-pressed',Object.keys(o).every(k=>o[k]==p[k]))})}
+
+let all={};const save=()=>{try{localStorage.setItem('hms1',JSON.stringify({all,hi,cur}))}catch(e){}};
+function upd(){R0=calc(p,cur);all[cur]=p;fill();save()}
+function sync(){M[cur].s.forEach(s=>{$('i_'+s.k).value=p[s.k];$('n_'+s.k).value=(+p[s.k]).toFixed(dp(s))});(M[cur].chk||[]).forEach(c=>$('i_'+c[0]).checked=p[c[0]])}
+function build(){const m=M[cur];document.documentElement.lang=hi?'hi':'en';document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(T[e.dataset.t]));
+ $('lang').textContent=hi?'English':'हिंदी';$('lang').lang=hi?'en':'hi';$('play').textContent=t(playing?T.pause:T.play);
+ $('tabs').innerHTML=Object.keys(M).map(k=>`<button data-k="${k}" aria-pressed="${k==cur}">${t(M[k].n)}</button>`).join('');$('cv').setAttribute('aria-label',t(m.n));
+ $('ctl').innerHTML=m.s.map(s=>`<div class="sl"><label for="i_${s.k}">${t(s.l)}</label><span><input type="number" id="n_${s.k}" aria-label="${t(s.l)}" min="${s.mn}" max="${s.mx}" step="${s.st}"><i>${t(s.u)}</i></span><input type="range" id="i_${s.k}" min="${s.mn}" max="${s.mx}" step="${s.st}"></div>`).join('')+(m.chk||[]).map(c=>`<label class="chk"><input type="checkbox" id="i_${c[0]}"> ${t(c[1])}</label>`).join('');
+ $('try').innerHTML=m.x.map((x,i)=>`<button data-i="${i}"><b>${t(x[0])}</b>${t(x[1])}</button>`).join('');$('th').innerHTML=t(TH[cur]);sync();upd()}
+function load(k){cur=k;p=all[k]||def(k);build();const b=$('tabs').querySelector('[aria-pressed=true]');$('tabs').scrollLeft=b.offsetLeft-$('tabs').offsetLeft-60}
+
+$('ctl').addEventListener('input',e=>{const el=e.target,k=el.id.slice(2);if(el.type=='checkbox')p[k]=el.checked;else{const s=M[cur].s.find(x=>x.k==k);if(el.type=='number'){if(el.value===''||+el.value<s.mn||+el.value>s.mx)return;p[k]=+el.value;$('i_'+k).value=p[k]}else{p[k]=+el.value;$('n_'+k).value=p[k].toFixed(dp(s))}}upd()});
+$('ctl').addEventListener('change',e=>{if(e.target.type!='number')return;const k=e.target.id.slice(2),s=M[cur].s.find(x=>x.k==k),v=e.target.value;if(v!=='')p[k]=Math.min(s.mx,Math.max(s.mn,+v));sync();upd()});
+$('tabs').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){try{history.replaceState(null,'','#'+k)}catch(_){}load(k);$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})}});
+$('try').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;p={...def(cur),...M[cur].x[b.dataset.i][2]};sync();upd();$('stage').scrollIntoView({behavior:calm?'auto':'smooth'})});
+$('reset').onclick=()=>{p=def(cur);sync();upd()};$('lang').onclick=()=>{hi=!hi;build()};$('play').onclick=()=>{playing=!playing;$('play').textContent=t(playing?T.pause:T.play)};
+if(!document.fullscreenEnabled)$('full').hidden=true;$('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen()).catch(()=>{$('full').hidden=true})};
+$('csv').onclick=async()=>{const x=lab.cols.join(',')+'\n'+lab.rows.map(w=>w.map(v=>v==null?'':(+v).toFixed(4)).join(',')).join('\n'),f=cur+'_characteristics.csv',m=$('csvm');m.textContent='';
+ if(window.claude&&window.claude.use){try{const d=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(r,3000,null))]);if(d){await d.save({filename:f,data:new Blob([x],{type:'text/csv'})});return}}catch(e){if(e&&e.code=='declined')return}
+  try{await navigator.clipboard.writeText(x.replace(/,/g,'\t'));m.textContent=t(T.copied)}catch(e){m.textContent=t(T.failed)}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'text/csv'}));a.download=f;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(M[k]&&k!=cur)load(k)});
+let rz;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{charts.forEach(f=>f());drawTri()})});ro.observe($('tri'));
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',drawTri);const mo=new MutationObserver(drawTri);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{const s=JSON.parse(localStorage.getItem('hms1'));if(s){hi=!!s.hi;if(M[s.cur])cur=s.cur;for(const k in M)if(s.all&&s.all[k])all[k]={...def(k),...s.all[k]}}}catch(e){}
+load(M[location.hash.slice(1)]?location.hash.slice(1):cur);requestAnimationFrame(anim);
+document.fonts&&document.fonts.ready.then(drawTri);
+}</script></body></html>
