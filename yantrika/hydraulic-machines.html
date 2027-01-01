@@ -54,9 +54,10 @@ section{padding-block:clamp(28px,4vw,52px)}section.b{background:var(--band)}
 #th{columns:2;column-gap:48px}#th p{break-inside:avoid;max-width:none}code{background:var(--band);padding:1px 5px;border-radius:4px;font-size:15px;overflow-wrap:anywhere}
 footer{background:var(--deep);color:var(--onmu);padding-block:22px}footer p{margin:0}footer a{color:var(--on)}
 @media(max-width:860px){.g{grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "k" "c";gap:14px}#view{position:sticky;top:0;z-index:2;margin-inline:-16px;padding-inline:8px;border-bottom:1px solid var(--dl)}#view .row{padding-inline:8px 8px;padding-bottom:6px}#try{grid-template-columns:1fr}#th{columns:1}.big{grid-template-columns:repeat(2,minmax(0,1fr))}#view .note{display:none}}
+.back{display:inline-block;color:var(--onmu);font-size:15px;padding-block:6px}
 </style></head><body>
 <div id="stage"><div class="w">
-<div class="top"><div><h1 data-t="title"></h1><p data-t="sub"></p></div><div class="acts"><button id="lang"></button><button id="full" data-t="full"></button></div></div>
+<div class="top"><div><a class="back" href="./index.html#simulations" data-t="back"></a><h1 data-t="title"></h1><p data-t="sub"></p></div><div class="acts"><button id="lang"></button><button id="full" data-t="full"></button></div></div>
 <div id="tabs" role="group"></div>
 <div class="g">
 <div id="view"><canvas id="cv" role="img"></canvas><div class="row"><button id="play"></button><button id="reset" data-t="reset"></button><p class="note" data-t="anim"></p></div></div>
@@ -71,11 +72,11 @@ footer{background:var(--deep);color:var(--onmu);padding-block:22px}footer p{marg
 <div class="row" style="margin-top:26px;justify-content:space-between"><h3 data-t="tab"></h3><span class="row"><span class="note" id="csvm" role="status"></span><button id="csv" data-t="csv"></button></span></div><div class="scroll" tabindex="0"><table id="tb"></table></div></div></section>
 <section><div class="w"><h2 data-t="thh"></h2><div id="th" style="margin-top:14px"></div></div></section>
 </main>
-<footer><div class="w"><p><span data-t="foot"></span> <a href="https://tinyurl.com/yantrika-gate">Yantrika</a></p></div></footer>
+<footer><div class="w"><p><span data-t="foot"></span> <a href="https://tinyurl.com/yantrika-gate">Yantrika</a> · <a href="./francis-lab.html" data-t="flab"></a></p></div></footer>
 <script>{
 const $=i=>document.getElementById(i),G=9.81,RHO=1000,PI=Math.PI,DR=PI/180;
 let hi=false;const t=x=>Array.isArray(x)?x[hi?1:0]:x;
-const T={title:['Hydraulic Machines Simulator','हाइड्रोलिक मशीन सिमुलेटर'],
+const T={back:['← All simulations','← सभी सिमुलेशन'],flab:['Francis Turbine Lab','फ्रांसिस टरबाइन लैब'],title:['Hydraulic Machines Simulator','हाइड्रोलिक मशीन सिमुलेटर'],
 sub:['Fluid Mechanics and Fluid Machines, BME302. A simplified teaching model.','फ्लूइड मैकेनिक्स एवं फ्लूइड मशीन्स, BME302। पढ़ाई के लिए सरल मॉडल।'],
 full:['Full screen','पूरी स्क्रीन'],reset:['Reset','रीसेट'],play:['Play','चलाएँ'],pause:['Pause','रोकें'],
 anim:['Motion is slowed for viewing. It is not the real speed.','गति देखने के लिए धीमी की गई है, यह असली गति नहीं है।'],
@@ -323,6 +324,7 @@ function fill(){const r=R0,m=M[cur];charts=[];
   else for(let j=0;j<=12;j++){const h=q.H*(.4+.1*j),f=Math.sqrt(h/q.H);rows.push([h,q.N*f,q.Q*f,r.Ps*f*f*f/1e3,q.N/Math.sqrt(q.H),r.Ps/1e3/Math.pow(q.H,1.5),r.eta*100])}
   cols=['H (m)','N (rpm)','Q (m³/s)','P shaft (kW)','Nu = N/√H','Pu = P/H^1.5','η (%)'];const xl=['Net head H (m)','नेट हेड H (m)'];
   if(!r.bad)[[3,['Shaft power (kW)','शाफ्ट शक्ति (kW)'],r.Ps/1e3],[1,['Speed (rpm)','गति (rpm)'],q.N],[2,['Discharge (m³/s)','डिस्चार्ज (m³/s)'],q.Q]].forEach(([i,n,v])=>chart(cs,{t:n,xl,s:[{n,x:col(0),y:col(i),c:c1}],m:[q.H,v]}))}
+ charts.forEach(f=>f()); /* all charts are in place now, so redraw them at their final width */
  lab={cols,rows};const st=rows.length>30?4:1;
  $('tb').innerHTML='<tr>'+cols.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.filter((_,i)=>i%st==0).map(w=>'<tr>'+w.map(x=>'<td>'+nf(x)+'</td>').join('')+'</tr>').join('');$('csv').disabled=!rows.length;
  $('try').querySelectorAll('button').forEach((b,i)=>{const o={...def(cur),...m.x[i][2]};b.setAttribute('aria-pressed',Object.keys(o).every(k=>o[k]==p[k]))})}

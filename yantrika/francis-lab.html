@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>Francis Turbine Lab</title>
+<meta name="description" content="A virtual Francis turbine test rig in English and Hindi: velocity triangles, efficiency curves, runaway speed, observation table and worked steps.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Saira:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061a20);--ink:light-dark(#0b2a32,#e4f1f3);--mu:light-dark(#4b666e,#9db8be);--ln:light-dark(#d3dfe2,#1f424b);--band:light-dark(#e9f3f4,#0a262e);--ac:light-dark(#c2410c,#ff8a4c);--s1:light-dark(#0a7ea4,#2a9fc4);--s2:light-dark(#d9480f,#e8652a);--s3:light-dark(#7a3fa8,#a678d8);--bad:light-dark(#b42318,#ff9b8f);
+--deep:#063a45;--deep2:#0b4c5a;--dl:#2c6b78;--on:#f2fbfc;--onmu:#b4d5db}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,'Noto Sans Devanagari','Nirmala UI',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Saira,Mukta,'Noto Sans Devanagari',system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(26px,3.6vw,42px)}h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:6px}h3{font-size:18px;line-height:1.25}
+p{margin:0 0 12px;max-width:70ch}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,2.5vw)}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;padding:6px 16px;border-radius:6px;border:1px solid var(--ln);background:none;font-weight:600}
+:focus-visible{outline:3px solid #ff8a4c;outline-offset:2px}
+#stage{background:var(--deep);color:var(--on);color-scheme:dark;padding-block:18px 28px}
+#stage:fullscreen{overflow:auto}
+#stage button{border-color:var(--dl)}#stage button:hover{background:var(--deep2)}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top p{margin:2px 0 0;color:var(--onmu)}.acts{display:flex;gap:8px}
+#tabs{display:flex;gap:4px;overflow-x:auto;margin:14px 0 16px;border-bottom:1px solid var(--dl)}
+#tabs button{flex:none;border:0;border-radius:6px 6px 0 0;color:var(--onmu)}#tabs button[aria-pressed=true]{background:var(--on);color:var(--deep)}
+.g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-areas:"v c" "k c";grid-template-rows:auto 1fr;gap:18px 28px}
+#view{grid-area:v;background:var(--deep)}#view canvas{display:block;width:100%;aspect-ratio:700/420}
+#key{grid-area:k}#ctl{grid-area:c}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{font-size:14px;color:var(--mu)}#stage .note{color:var(--onmu);margin:0}
+.sl{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;padding-bottom:4px}
+.sl label{font-size:15px;line-height:1.25}.sl span{display:flex;gap:5px;align-items:center;font-size:14px;color:var(--onmu)}
+.sl input[type=number]{width:82px;height:32px;background:var(--deep2);border:1px solid var(--dl);border-radius:5px;padding:0 6px;text-align:right;color:var(--on);font-weight:600;font-size:16px;appearance:textfield;-moz-appearance:textfield}
+.sl i{font-style:normal;min-width:2.6em}.sl input[type=range]{grid-column:1/-1;width:100%;height:26px;margin:0;accent-color:#ff8a4c}
+.chk{display:flex;gap:10px;align-items:center;min-height:40px}.chk input{width:20px;height:20px;accent-color:#ff8a4c}
+#msg div{padding:8px 12px;border-radius:6px;margin-bottom:10px;font-size:15px;line-height:1.4;background:var(--deep2)}#msg .bad{background:#ffe1d6;color:#7a1f06}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
+dt{font-size:14px;line-height:1.25;color:var(--mu)}dd{margin:2px 0 0;font:600 20px/1.2 Saira,Mukta,sans-serif}
+.big dt{color:var(--onmu)}.big dd{font-size:clamp(22px,2.6vw,32px)}.big div{border-top:2px solid #ff8a4c;padding-top:8px;display:flex;flex-direction:column;justify-content:space-between}
+section{padding-block:clamp(28px,4vw,52px)}section.b{background:var(--band)}
+#try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#try button{text-align:start;padding:14px 16px;background:var(--bg);display:block;font-weight:400;line-height:1.45}#try button:hover,#try button[aria-pressed=true]{border-color:var(--ac)}#try b{display:block;font-size:17px;color:var(--ac)}
+#en{display:flex;gap:2px;height:44px;margin:16px 0 14px}#en i{display:block;min-width:2px;border-radius:3px}
+#enl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 20px;margin:0}#enl i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:7px}
+#all{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px 24px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--ln)}
+#tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:14px}#tri canvas{display:block;width:100%;height:290px}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 28px;margin-top:16px}
+.ch{position:relative}.ch svg{display:block;width:100%;height:250px;overflow:visible;touch-action:pan-y}.ch text{font-size:13px;fill:var(--mu)}
+.lg{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--mu);min-height:22px}.lg i{display:inline-block;width:18px;border-top:3px solid;vertical-align:middle;margin-inline-end:6px}
+.tip{position:absolute;top:44px;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:5px;padding:5px 9px;font-size:14px;line-height:1.35;white-space:nowrap}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums}td,th{padding:6px 10px;text-align:right;border-bottom:1px solid var(--ln);white-space:nowrap}
+#th{columns:2;column-gap:48px}#th p{break-inside:avoid;max-width:none}code{background:var(--band);padding:1px 5px;border-radius:4px;font-size:15px;overflow-wrap:anywhere}
+footer{background:var(--deep);color:var(--onmu);padding-block:22px}footer p{margin:0}footer a{color:var(--on)}
+@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr);grid-template-areas:"v" "k" "c";gap:14px}#view{position:sticky;top:0;z-index:2;margin-inline:-16px;padding-inline:8px;border-bottom:1px solid var(--dl)}#view .row{padding-inline:8px 8px;padding-bottom:6px}#try{grid-template-columns:1fr}#th{columns:1}.big{grid-template-columns:repeat(2,minmax(0,1fr))}#view .note{display:none}}
+.back{display:inline-block;color:var(--onmu);font-size:15px;padding-block:6px}
+#ctl h2{font-size:17px;margin:6px 0 4px}#ctl details{border-top:1px solid var(--dl)}#ctl summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:600}#ctl summary::after{content:'+';font-size:22px;color:#ff8a4c}#ctl details[open] summary::after{content:'−'}
+.seg{margin-top:12px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pri{background:var(--ac);border-color:var(--ac);color:light-dark(#fff,#061a20)}
+#msg .warn{background:#ffe9b8;color:#4a3200}
+#st{margin:14px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px 40px}#st li{counter-increment:s}#st b::before{content:counter(s) '. '}#st code{display:block;background:var(--bg);padding:6px 10px;margin-top:4px}
+#rec,#swp,#csv,#clr{margin-top:10px}button:disabled{opacity:.45;cursor:default}
+</style></head><body>
+<div id="stage"><div class="w">
+<div class="top"><div><a class="back" href="./index.html#simulations" data-t="back"></a><h1 data-t="title"></h1><p data-t="sub"></p></div><div class="acts"><button id="lang"></button><button id="full" data-t="full"></button></div></div>
+<div class="g">
+<div id="view"><canvas id="cv" role="img"></canvas><div class="row"><button id="play"></button><button id="reset" data-t="reset"></button><p class="note" data-t="anim"></p></div></div>
+<div id="key"><div id="msg" role="status"></div><dl class="big" id="big"></dl></div>
+<div id="ctl"></div>
+</div></div></div>
+<main>
+<section><div class="w"><h2 data-t="tryh"></h2><p class="note" data-t="tryp"></p><div id="try"></div></div></section>
+<section class="b"><div class="w"><h2 data-t="enh"></h2><p class="note" id="enp"></p><div id="en" role="img"></div><dl id="enl"></dl><dl id="all"></dl></div></section>
+<section><div class="w"><h2 data-t="trih"></h2><p class="note" data-t="trip"></p><div class="row seg" id="hl" role="group"></div><div id="tri"></div></div></section>
+<section class="b"><div class="w"><h2 data-t="chh"></h2><p class="note" data-t="chp"></p><div class="row seg" id="ax" role="group"></div><div class="cs" id="cs"></div></div></section>
+<section><div class="w"><h2 data-t="nbh"></h2><p class="note" data-t="nbp"></p><div class="row"><button id="rec" class="pri" data-t="rec"></button><button id="swp" data-t="swp"></button><button id="csv" data-t="csv"></button><button id="clr" data-t="clr"></button><span class="note" id="csvm" role="status"></span></div><div class="scroll" tabindex="0"><table id="tb"></table></div></div></section>
+<section class="b"><div class="w"><h2 data-t="sth"></h2><p class="note" data-t="stp"></p><ol id="st"></ol></div></section>
+<section><div class="w"><h2 data-t="thh"></h2><div id="th" style="margin-top:14px"></div></div></section>
+</main>
+<footer><div class="w"><p><span data-t="foot"></span> <a href="./index.html">Yantrika</a> · <a href="./hydraulic-machines.html#francis" data-t="other"></a></p></div></footer>
+<script>{
+const $=i=>document.getElementById(i),G=9.81,RHO=1000,PI=Math.PI,DR=PI/180;
+let hi=false;const t=x=>Array.isArray(x)?x[hi?1:0]:x;
+const T={back:['← All simulations','← सभी सिमुलेशन'],title:['Francis Turbine Lab','फ्रांसिस टरबाइन लैब'],
+sub:['A virtual test rig: set the head, speed and blades, and the lab works out how much water flows.','वर्चुअल टेस्ट रिग: हेड, गति और ब्लेड चुनें, लैब बताएगी कि कितना पानी बहेगा।'],
+full:['Full screen','पूरी स्क्रीन'],reset:['Reset','रीसेट'],play:['Play','चलाएँ'],pause:['Pause','रोकें'],
+anim:['Motion is slowed for viewing. It is not the real speed.','गति देखने के लिए धीमी की गई है, यह असली गति नहीं है।'],
+tryh:['Try these experiments','ये प्रयोग करके देखें'],tryp:['Tap one to set the sliders, then watch the machine and the numbers.','किसी एक को दबाएँ, स्लाइडर अपने आप सेट होंगे। फिर मशीन और अंक देखें।'],
+enh:['Where the energy goes','ऊर्जा कहाँ जाती है'],
+trih:['Velocity triangles','वेग त्रिभुज'],trip:['U is blade speed, V is water speed, Vr is water speed seen from the blade and Vf is the flow part. All in m/s. Tap one to highlight it.','U ब्लेड की गति, V पानी की गति, Vr ब्लेड से दिखने वाली पानी की गति और Vf प्रवाह घटक है। सभी m/s में। उभारने के लिए किसी एक को दबाएँ।'],
+chh:['Characteristic curves','अभिलक्षण वक्र'],chp:['Only one setting changes along each curve; the others stay as you set them. The orange marker is your present setting.','हर वक्र में केवल एक मान बदलता है, बाकी आपके चुने हुए रहते हैं। नारंगी बिंदु आपकी वर्तमान सेटिंग है।'],
+nbh:['Observation table','प्रेक्षण तालिका'],nbp:['Record readings as you would in a lab, or run the full head sweep. The table is kept on this device.','लैब की तरह रीडिंग लिखें, या पूरा हेड परीक्षण चलाएँ। तालिका इसी डिवाइस पर सुरक्षित रहती है।'],
+rec:['Record this reading','यह रीडिंग लिखें'],swp:['Run head sweep','हेड परीक्षण चलाएँ'],csv:['Download CSV','CSV डाउनलोड करें'],clr:['Clear table','तालिका खाली करें'],empty:['No readings yet.','अभी कोई रीडिंग नहीं है।'],
+copied:['Download is not available here, so the table was copied. Paste it into Excel or Sheets.','यहाँ डाउनलोड उपलब्ध नहीं है, इसलिए तालिका कॉपी कर दी गई। Excel या Sheets में पेस्ट करें।'],failed:['Could not save the table here.','तालिका यहाँ सेव नहीं हो सकी।'],
+sth:['Step-by-step calculation','चरणबद्ध गणना'],stp:['Worked with your present slider values. Displayed numbers are rounded.','आपके वर्तमान स्लाइडर मानों से हल किया गया। दिखाए गए अंक पूर्णांकित हैं।'],
+thh:['Theory and assumptions','सिद्धांत और मान्यताएँ'],foot:['Part of','यह इसका भाग है:'],other:['Pelton, Kaplan and pump simulator','पेल्टन, कैप्लान और पंप सिमुलेटर']};
+const S=(k,l,u,mn,mx,v,st,g)=>({k,l,u,mn,mx,v,st,g}),rpm=['rpm','rpm'];
+const SL=[S('H',['Net head H','नेट हेड H'],'m',5,100,30,1,0),S('N',['Speed N','गति N'],'rpm',0,1500,300,5,0),S('a1',['Guide vane angle α1','गाइड वेन कोण α1'],'°',5,45,20,1,0),
+S('D1',['Inlet diameter D1','इनलेट व्यास D1'],'m',.4,2,.8,.05,1),S('D2',['Outlet diameter D2','आउटलेट व्यास D2'],'m',.2,1.5,.5,.05,1),S('B1',['Inlet width B1','इनलेट चौड़ाई B1'],'m',.04,.4,.1,.01,1),S('B2',['Outlet width B2','आउटलेट चौड़ाई B2'],'m',.05,.6,.2,.01,1),S('b1',['Blade inlet angle β1','ब्लेड इनलेट कोण β1'],'°',40,140,85,1,1),S('b2',['Blade outlet angle β2','ब्लेड आउटलेट कोण β2'],'°',12,60,26,1,1),
+S('lh',['Friction loss (share of head)','घर्षण हानि (हेड का हिस्सा)'],'%',0,25,5,.5,2),S('rd',['Draft tube recovery of exit energy','ड्राफ्ट ट्यूब से निकास ऊर्जा की वापसी'],'%',0,80,60,5,2),S('lm',['Mechanical loss','यांत्रिक हानि'],'%',0,15,3,.5,2),S('lv',['Volumetric loss (leakage)','आयतनिक हानि (रिसाव)'],'%',0,10,2,.5,2)];
+const GR=[['Operation','संचालन'],['Runner size and blades','रनर का आकार और ब्लेड'],['Losses','हानियाँ']];
+const X=[[['Find the best speed','सबसे अच्छी गति खोजें'],['Keeps your head and blades, and searches for the speed with the highest efficiency.','आपका हेड और ब्लेड वही रखकर सबसे अधिक दक्षता वाली गति खोजता है।'],()=>({N:best(p)})],
+[['Remove the load','लोड हटाएँ'],['With no load the runner speeds up until the water gives it no torque. This is the runaway speed.','लोड न होने पर रनर तब तक तेज होता है जब तक पानी से टॉर्क शून्य न हो जाए। यही रनअवे गति है।'],()=>{const n=run0(p);return n&&{N:Math.min(1500,Math.round(n/5)*5)}}],
+[['Close the guide vanes','गाइड वेन बंद करें'],['A smaller opening passes less water, so power falls at the same speed.','कम खुलने पर कम पानी जाता है, इसलिए उसी गति पर शक्ति घटती है।'],()=>({...def(),N:390,a1:10})],
+[['Fit the wrong inlet blades','गलत इनलेट ब्लेड लगाएँ'],['The water no longer meets the blade smoothly, so energy is lost in shock.','पानी ब्लेड पर सहज नहीं आता, इसलिए झटके (शॉक) में ऊर्जा नष्ट होती है।'],()=>({...def(),N:390,b1:130})],
+[['Leave swirl at the exit','निकास पर घुमाव छोड़ें'],['Flat outlet blades throw the water backwards, so it leaves spinning.','बहुत झुके आउटलेट ब्लेड पानी को पीछे फेंकते हैं, इसलिए वह घूमता हुआ निकलता है।'],()=>({...def(),N:390,b2:14})],
+[['Double the head','हेड दोगुना करें'],['Raise the speed by √2 as well. Efficiency barely changes, and power grows about 2.8 times.','गति भी √2 गुना करें। दक्षता लगभग वही रहती है और शक्ति लगभग 2.8 गुना हो जाती है।'],()=>{const q=p.H<=50&&p.N>0&&p.N<=1060?p:{H:30,N:390};return{H:q.H*2,N:Math.round(q.N*Math.SQRT2/5)*5}}]];
+const nf=v=>v==null||!isFinite(v)?'–':(Math.abs(v)<5e-7&&(v=0),Math.abs(v)>=100?v.toFixed(0):Math.abs(v)>=10?v.toFixed(1):v.toFixed(2));
+const dp=s=>(String(s.st).split('.')[1]||'').length;
+const def=()=>{const o={};SL.forEach(s=>o[s.k]=s.v);return o};
+let p=def(),R0=null,cur='francis',nb=[],ax='N',HL='',open=[1,0,0];
+
+/* ---------- physics: head, speed and blades are given; discharge is solved ----------
+ per kg:  gH(1-lh) = (U1 Vw1 - U2 Vw2) + (1-rd) V2^2/2 + shock^2/2
+ Vf1 = Qr/(pi D1 B1), Vw1 = Vf1 cot a1, Vf2 = Qr/(pi D2 B2), Vw2 = U2 - Vf2 cot b2, shock = Vw1 - U1 - Vf1 cot b1
+ Every velocity is linear in Vf1, so this is a quadratic in Vf1. */
+function sol(q){
+ const U1=PI*q.D1*q.N/60,U2=PI*q.D2*q.N/60,A1=PI*q.D1*q.B1,A2=PI*q.D2*q.B2,k=A1/A2,c=x=>1/Math.tan(x*DR),ca=c(q.a1),c1=c(q.b1),c2=c(q.b2),gh=G*q.H,e=1-q.rd/100,m=ca-c1;
+ const a=e*k*k*(1+c2*c2)/2+m*m/2,b=U1*ca+U2*k*c2-e*U2*k*c2-m*U1,c0=-U2*U2+e*U2*U2/2+U1*U1/2-gh*(1-q.lh/100),D=b*b-4*a*c0;
+ const Vf1=D<0?0:Math.max(0,(-b+Math.sqrt(D))/2/a),flow=Vf1>1e-6;
+ const Vw1=Vf1*ca,Vf2=Vf1*k,Vw2=U2-Vf2*c2,Qr=Vf1*A1,Q=Qr/(1-q.lv/100),V2=Math.hypot(Vw2,Vf2),sh=Vw1-U1-Vf1*c1,W=U1*Vw1-U2*Vw2;
+ const Pin=RHO*G*Q*q.H,Pr=RHO*Qr*W,Ps=Pr>0?Pr*(1-q.lm/100):Pr,geo=q.D2<q.D1;
+ return{U1,U2,A1,A2,Vf1,Vw1,Vf2,Vw2,V1:Math.hypot(Vw1,Vf1),V2,Vr1:Math.hypot(Vw1-U1,Vf1),Vr2:Math.hypot(Vw2-U2,Vf2),bf:Math.atan2(Vf1,Vw1-U1)/DR,Q,Qr,W,sh,gh,Pin,Pr,Ps,flow,geo,ok:flow&&geo&&W>gh*1e-3,
+  eta:Ps/Pin,etah:W/gh,T:q.N>0?Pr/(2*PI*q.N/60):RHO*Qr*(q.D1/2*Vw1-q.D2/2*Vw2),
+  exit:e*V2*V2/2,shock:sh*sh/2,fr:gh*q.lh/100}}
+const best=q=>{let bn=q.N,be=-1;for(let n=5;n<=1500;n+=5){const r=sol({...q,N:n});if(r.ok&&r.eta>be){be=r.eta;bn=n}}return bn};
+function run0(q){let last=0;for(let n=5;n<=6000;n+=5){const r=sol({...q,N:n});if(!r.flow||r.W<=0){let a=last,b=n;for(let i=0;i<40;i++){const m=(a+b)/2,z=sol({...q,N:m});z.flow&&z.W>0?a=m:b=m}return(a+b)/2}last=n}return null}
+function calc(q){const r=sol(q),w=[],bd=[];
+ if(!r.geo)bd.push(['The outlet diameter must be smaller than the inlet diameter, because water flows inward. Reduce D2 or raise D1.','पानी अंदर की ओर बहता है, इसलिए आउटलेट व्यास इनलेट व्यास से छोटा होना चाहिए। D2 घटाएँ या D1 बढ़ाएँ।']);
+ else if(!r.flow)bd.push(['At this speed the spinning runner holds the water back, so nothing flows. Reduce N or raise H.','इस गति पर घूमता रनर पानी को रोक देता है, इसलिए प्रवाह नहीं होता। N घटाएँ या H बढ़ाएँ।']);
+ else if(q.N==0)w.push(['The runner is held still. It feels a torque but gives no power.','रनर रुका हुआ है। उस पर टॉर्क लगता है, पर शक्ति नहीं मिलती।']);
+ else if(Math.abs(r.W)<r.gh*.02)w.push(['This is about the runaway speed: the water passes through but gives almost no work.','यह लगभग रनअवे गति है: पानी निकलता है पर लगभग कोई कार्य नहीं देता।']);
+ else if(r.W<0)bd.push(['This is above the runaway speed. The runner would need to be driven, so it gives no power.','यह रनअवे गति से अधिक है। रनर को बाहर से घुमाना पड़ेगा, इसलिए शक्ति नहीं मिलती।']);
+ if(!bd.length&&!w.length){
+  if(r.shock>.04*r.gh)w.push(['Shock at the inlet: the water arrives at '+nf(r.bf)+'° but the blade is set at '+q.b1+'°.','इनलेट पर शॉक: पानी '+nf(r.bf)+'° पर आता है, पर ब्लेड '+q.b1+'° पर है।']);
+  if(Math.abs(r.Vw2)>.4*r.Vf2)w.push(r.Vw2>0?['The water leaves spinning with the runner (Vw2 is positive), and part of its energy is lost.','पानी रनर की दिशा में घूमता हुआ निकलता है (Vw2 धनात्मक), और उसकी कुछ ऊर्जा नष्ट होती है।']:['The water leaves spinning against the runner (Vw2 is negative), and part of its energy is lost.','पानी रनर की उल्टी दिशा में घूमता हुआ निकलता है (Vw2 ऋणात्मक), और उसकी कुछ ऊर्जा नष्ट होती है।'])}
+ r.w=w;r.bd=bd;r.run=r.geo?run0(q):null;return r}
+
+/* ---------- animation ---------- */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let playing=!calm,rot=.6,fl=0,last=0;
+const K={case:'#17606e',edge:'#7fb3bd',steel:'#cfdde0',mid:'#8aa9b1',dark:'#3d6b76',wat:'#4fd0ee',wd:'#1c8fae',run:'#ff7a33',rd:'#b8460f',ink:'#f2fbfc',bg:'#063a45'};
+function anim(ts){requestAnimationFrame(anim);const dt=Math.min(.05,(ts-last)/1e3||0);last=ts;const on=R0.flow&&R0.geo;
+ if(playing){rot+=dt*(p.N?.4+4*p.N/1500:0);if(on)fl+=dt*Math.min(.6,.06+.03*R0.Vf1)}
+ const cv=$('cv'),[c,w]=fit(cv);if(!w)return;const s=w/700;c.scale(s,s);c.lineCap='round';c.lineJoin='round';const f=Math.min(24,Math.max(15,13/s));
+ const lab=(tx,x,y,ax,ay,al='left')=>{c.font=`600 ${f}px Mukta,sans-serif`;c.textAlign=al;c.textBaseline='middle';c.strokeStyle=K.edge;c.lineWidth=1.3;const m=c.measureText(t(tx)).width+8;c.beginPath();c.moveTo(al=='left'?x+m:x-m,y);c.lineTo(ax,ay);c.stroke();c.beginPath();c.arc(ax,ay,3.5,0,7);c.fillStyle=K.ink;c.fill();c.fillText(t(tx),x,y)};
+ const path=(d,fill,st,lw=2)=>{c.beginPath();d();if(fill){c.fillStyle=fill;c.fill()}if(st){c.strokeStyle=st;c.lineWidth=lw;c.stroke()}};
+ const circ=(x,y,r,a,b,l)=>path(()=>c.arc(x,y,r,0,7),a,b,l);
+ const arrow=(x,y,r,a0,a1)=>{path(()=>c.arc(x,y,r,a0,a1,a1<a0),null,K.ink,2.5);const d=a1>a0?1:-1,ex=x+r*Math.cos(a1),ey=y+r*Math.sin(a1),h=a1+d*PI/2;path(()=>{c.moveTo(ex+9*Math.cos(h),ey+9*Math.sin(h));c.lineTo(ex+7*Math.cos(h+2.2),ey+7*Math.sin(h+2.2));c.lineTo(ex+7*Math.cos(h-2.2),ey+7*Math.sin(h-2.2))},K.ink)};
+ const drop=(x,y,r=3.2)=>{c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+ const cx=370,cy=218,ri=140,r1=96,Ro=u=>202-52*u;
+ path(()=>{c.moveTo(0,cy-202);c.lineTo(cx,cy-202);for(let i=0;i<=56;i++){const a=-PI/2+i/60*2*PI,r=Ro(i/60);c.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}c.lineTo(0,cy-139)},K.wd,K.steel,6);
+ circ(cx,cy,ri,'#12778f');const al=p.a1*DR,re=Math.max(30,Math.min(84,r1*p.D2/p.D1));
+ if(on){c.fillStyle='#bdf0fb';for(let i=0;i<22;i++){const u=(fl*1.3+i/22)%1;drop(u*cx,cy-196+((i*7)%11)*4.6,2.6)}
+  for(let i=0;i<54;i++){const u=(fl+i*.6180339)%1,a0=i*2*PI/18,r=172-(172-re*.6)*u,an=a0-(1-u)*1.1+u*1.3;if(r<Ro(((an+PI/2)%(2*PI)+2*PI)%(2*PI)/(2*PI))-6)drop(cx+r*Math.cos(an),cy+r*Math.sin(an),2.6)}}
+ for(let i=0;i<18;i++){const a=i*PI/9;c.save();c.translate(cx+121*Math.cos(a),cy+121*Math.sin(a));c.rotate(a+PI/2+al);path(()=>{c.moveTo(-19,0);c.quadraticCurveTo(-13,-7,20,0);c.quadraticCurveTo(-13,7,-19,0)},K.steel,K.dark,1);circ(0,0,2,K.dark);c.restore()}
+ /* blades follow the set angles: +cot b1 at the rim, -cot b2 at the exit */
+ const c1=1/Math.tan(p.b1*DR),c2=1/Math.tan(p.b2*DR);
+ c.save();c.translate(cx,cy);c.rotate(rot);circ(0,0,r1,'rgba(184,70,15,.35)',K.rd,2);
+ for(let i=0;i<11;i++){c.rotate(2*PI/11);path(()=>{let a=0;for(let k=0;k<=20;k++){const z=k/20,r=r1-(r1-re)*z;if(k)a+=(r1-re)/20/r*(c1*(1-z)-c2*z);c.lineTo(r*Math.cos(a),r*Math.sin(a))}},null,K.run,5.5)}c.restore();
+ circ(cx,cy,re*.97,K.wd,K.wat,2);const sw=on?Math.max(-1,Math.min(1,R0.Vw2/(R0.Vf2||1))):0;
+ if(on){c.fillStyle='#bdf0fb';for(let i=0;i<14;i++){const u=(fl*1.2+i*.6180339)%1,r=re*.9*(1-u)+14*u,a=i*2.4+sw*u*2.6;drop(cx+r*Math.cos(a),cy+r*Math.sin(a),2.3)}}
+ circ(cx,cy,12,K.steel,K.mid,3);if(p.N)arrow(cx,cy,21,-1.2,.9);
+ lab(['Spiral casing','स्पाइरल केसिंग'],14,cy-100,cx-151,cy-42);lab(['Guide vanes','गाइड वेन'],14,cy+60,cx-116,cy+36);lab(['Runner','रनर'],690,cy-160,cx+62,cy-58,'right');lab(['To draft tube','ड्राफ्ट ट्यूब की ओर'],690,cy+175,cx+re*.6,cy+re*.6,'right')}
+/* ---------- line chart (SVG) ---------- */
+const nice=(a,b,n=5)=>{const r=(b-a)/n||1,m=10**Math.floor(Math.log10(r)),s=[1,2,2.5,5,10].find(k=>k*m>=r)*m,o=[];for(let v=Math.floor(a/s)*s;v<b+s*.999;v+=s)o.push(+v.toPrecision(10));return o};
+const tk=v=>String(+v.toPrecision(4));
+let charts=[];
+function chart(host,o){const d=document.createElement('div');d.className='ch';const Sr=o.s;
+ d.innerHTML=`<h3>${t(o.t)}</h3><div class="lg">${Sr.filter(s=>s.n&&(Sr.length>1)).map(s=>`<span><i style="border-color:${s.c};${s.d?'border-top-style:dashed':''}"></i>${t(s.n)}</span>`).join('')}</div><svg role="img" aria-label="${t(o.t)}"></svg><div class="tip" hidden></div>`;host.append(d);
+ const sv=d.querySelector('svg'),tip=d.querySelector('.tip');let X0,X1,px,W;
+ const draw=()=>{W=sv.clientWidth;if(!W)return;const H=250,L=50,R=14,Tp=10,B=44,ax=Sr.flatMap(s=>s.x),ay=Sr.flatMap(s=>s.y.filter(v=>v!=null));
+  X0=Math.min(...ax);X1=Math.max(...ax);const yt=nice(Math.min(0,...ay),Math.max(...ay),4),y0=yt[0],y1=yt.at(-1),xt=nice(X0,X1,5).filter(v=>v>=X0-1e-9&&v<=X1+1e-9);
+  px=v=>L+(v-X0)/(X1-X0||1)*(W-L-R);const py=v=>H-B-(v-y0)/(y1-y0||1)*(H-B-Tp);
+  sv.innerHTML=yt.map(v=>`<line x1="${L}" x2="${W-R}" y1="${py(v)}" y2="${py(v)}" stroke="var(--${v==0?'mu':'ln'})"/><text x="${L-8}" y="${py(v)+4}" text-anchor="end">${tk(v)}</text>`).join('')+xt.map(v=>`<text x="${px(v)}" y="${H-B+18}" text-anchor="middle">${tk(v)}</text>`).join('')+`<text x="${(L+W-R)/2}" y="${H-5}" text-anchor="middle">${t(o.xl)}</text>`+
+  Sr.map(s=>{let on=0;return`<path fill="none" stroke="${s.c}" stroke-width="2" ${s.d?'stroke-dasharray="6 5"':''} d="${s.x.map((x,i)=>s.y[i]==null?(on=0,''):(on?'L':(on=1,'M'))+px(x).toFixed(1)+' '+py(s.y[i]).toFixed(1)).join('')}"/>`}).join('')+
+  (o.m?`<circle cx="${px(o.m[0])}" cy="${py(o.m[1])}" r="6" fill="var(--s2)" stroke="var(--band)" stroke-width="2"/>`:'')+'<line class="x" y1="10" y2="206" stroke="var(--mu)" visibility="hidden"/>'};
+ if(!o.nohover){sv.onpointermove=e=>{const r=sv.getBoundingClientRect(),v=X0+(e.clientX-r.left-50)/(W-64)*(X1-X0),xs=Sr[0].x;let j=0;xs.forEach((x,i)=>{if(Math.abs(x-v)<Math.abs(xs[j]-v))j=i});
+  const l=sv.querySelector('.x'),X=px(xs[j]);l.setAttribute('x1',X);l.setAttribute('x2',X);l.setAttribute('visibility','visible');
+  tip.innerHTML=[`${t(o.xl)}: ${nf(xs[j])}`,...Sr.filter(s=>s.n&&s.x.length==xs.length).map(s=>`${t(s.n)}: <b>${nf(s.y[j])}</b>`)].join('<br>');tip.hidden=false;tip.style.left=Math.max(0,Math.min(X+10,W-tip.offsetWidth))+'px'};
+  sv.onpointerleave=()=>{tip.hidden=true;sv.querySelector('.x').setAttribute('visibility','hidden')}}
+ draw();charts.push(draw)}
+
+/* ---------- velocity triangles ---------- */
+const css=n=>{const e=document.createElement('i');e.style.color=`var(--${n})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+function fit(cv){const r=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight,c=cv.getContext('2d');if(cv.width!=Math.round(w*r)||cv.height!=Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);return[c,w,h]}
+function drawTri(){const host=$('tri');if(!host.children.length)return;const C={U:css('s2'),V:css('s1'),R:css('s3'),mu:css('mu'),bg:css('bg')},A=R0.tri;
+ A.forEach(([,q,sub],j)=>{const cv=host.children[j].querySelector('canvas'),[c,W,H]=fit(cv);if(!W)return;const{U,Vw,Vf}=q,x0=Math.min(0,U,Vw),x1=Math.max(0,U,Vw,.001),s=Math.min((W-190)/(x1-x0),(H-110)/Math.max(Vf,.001)),ox=(W-(x1-x0)*s)/2-x0*s,flat=Vf*s<30,by=flat?H/2+30:(H+Vf*s)/2+4,P=(x,y)=>[ox+x*s,by-y*s];
+  c.font='600 15px Mukta,sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+  const dim=k=>{c.globalAlpha=HL&&k&&HL!=k?.18:1},kc=col=>({[C.U]:'U',[C.V]:'V',[C.R]:'Vr',[C.mu]:'Vf'})[col];
+  const txt=(l,x,y,col)=>{dim(kc(col));const m=c.measureText(l).width/2+3;x=Math.max(m,Math.min(W-m,x));c.lineWidth=5;c.strokeStyle=C.bg;c.strokeText(l,x,y);c.fillStyle=col;c.fillText(l,x,y)};
+  const vec=(a,b,col,dash)=>{dim(kc(col));if(dash&&HL=='Vf')dash=0;const an=Math.atan2(b[1]-a[1],b[0]-a[0]),l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<2)return;c.strokeStyle=c.fillStyle=col;c.lineWidth=dash?1.5:3;c.setLineDash(dash?[5,5]:[]);c.beginPath();c.moveTo(...a);c.lineTo(b[0]-(dash?0:8*Math.cos(an)),b[1]-(dash?0:8*Math.sin(an)));c.stroke();c.setLineDash([]);if(!dash){c.beginPath();c.moveTo(...b);for(const k of[-.4,.4])c.lineTo(b[0]-13*Math.cos(an+k),b[1]-13*Math.sin(an+k));c.fill()}};
+  const nm=(l,v)=>l+sub+' = '+nf(v),V=Math.hypot(Vw,Vf),Vr=Math.hypot(Vw-U,Vf);
+  if(flat){/* nearly straight: draw the three vectors on separate lines */
+   const o=P(0,0),L=[[['V',V],[0,0],[Vw,Vf],C.V,-62],[['U',U],[0,0],[U,0],C.U,0],[['Vr',Vr],[U,0],[Vw,Vf],C.R,62]];
+   L.forEach(([n,a,b,col,dy])=>{const A1=P(...a),B1=P(...b);A1[1]+=dy;B1[1]+=dy;vec(A1,B1,col);txt(nm(...n),(A1[0]+B1[0])/2,Math.max(A1[1],B1[1])+18,col)});
+  }else{const O=P(0,0),u=P(U,0),v=P(Vw,Vf),g=[(O[0]+u[0]+v[0])/3,(O[1]+u[1]+v[1])/3];
+   vec(v,P(Vw,0),C.mu,1);vec(O,u,C.U);vec(O,v,C.V);vec(u,v,C.R);
+   txt(nm('U',U),(O[0]+u[0])/2,by+18,C.U);
+   const side=(a,b,l,col,f)=>{const mx=a[0]+(b[0]-a[0])*f,my=a[1]+(b[1]-a[1])*f,dx=mx-g[0],w=c.measureText(l).width/2+10;txt(l,mx+(dx<0?-w:w)*Math.min(1,Math.abs(b[1]-a[1])/(Math.abs(b[0]-a[0])+1)+.25),my-14,col)};
+   side(O,v,nm('V',V),C.V,.55);side(u,v,nm('Vr',Vr),C.R,.45)}
+  host.children[j].querySelector('p').textContent=`Vw${sub} = ${nf(Vw)} m/s,  Vf${sub} = ${nf(Vf)} m/s`})}
+
+/* ---------- render ---------- */
+const AX={N:{n:['Speed N','गति N'],xl:['Speed N (rpm)','गति N (rpm)']},a1:{n:['Guide vane angle α1','गाइड वेन कोण α1'],xl:['Guide vane angle α1 (°)','गाइड वेन कोण α1 (°)']},H:{n:['Head H','हेड H'],xl:['Net head H (m)','नेट हेड H (m)']}};
+const COLS=[['H (m)',r=>r.q.H],['N (rpm)',r=>r.q.N],['α1 (°)',r=>r.q.a1],['Q (m³/s)',r=>r.Q],['V1 (m/s)',r=>r.V1],['w (J/kg)',r=>r.W],['T runner (N·m)',r=>r.T],['P hyd (kW)',r=>r.Pin/1e3],['P shaft (kW)',r=>r.ok||r.q.N==0?Math.max(0,r.Ps)/1e3:0],['η (%)',r=>r.ok?r.eta*100:0]];
+const reading=q=>{const r=sol(q);r.q=q;return COLS.map(c=>+c[1](r).toFixed(4))};
+function table(){$('tb').innerHTML=nb.length?'<tr><th>#</th>'+COLS.map(c=>`<th>${c[0]}</th>`).join('')+'</tr>'+nb.map((w,i)=>`<tr><td>${i+1}</td>${w.map(x=>`<td>${nf(x)}</td>`).join('')}</tr>`).join(''):`<tr><td style="text-align:start">${t(T.empty)}</td></tr>`;$('csv').disabled=$('clr').disabled=!nb.length;$('rec').disabled=!(R0.flow&&R0.geo)}
+function fill(){const r=R0,q=p;charts=[];const bad=!r.ok,Y=v=>bad?'–':v;
+ $('msg').innerHTML=r.bd.map(x=>`<div class="bad">${t(x)}</div>`).join('')+r.w.map(x=>`<div class="warn">${t(x)}</div>`).join('')||`<div>${t(['Running smoothly: the water meets the blades well and leaves with little swirl.','मशीन सहज चल रही है: पानी ब्लेड पर सही कोण से आता है और कम घुमाव के साथ निकलता है।'])}</div>`;
+ const dl=a=>a.map(x=>`<div><dt>${t(x[0])}</dt><dd>${x[1]}</dd></div>`).join(''),go=r.flow&&r.geo,Z=v=>go?v:'–';
+ $('big').innerHTML=dl([[['Discharge Q','डिस्चार्ज Q'],Z(nf(r.Q)+' m³/s')],[['Shaft power','शाफ्ट शक्ति'],Y(nf(r.Ps/1e3)+' kW')],[['Overall efficiency','कुल दक्षता'],Y(nf(r.eta*100)+' %')],[['Specific speed Ns','विशिष्ट गति Ns'],Y(nf(q.N*Math.sqrt(Math.max(0,r.Ps)/1e3)/q.H**1.25))]]);
+ $('all').innerHTML=dl([[['Hydraulic power ρgQH','हाइड्रोलिक शक्ति ρgQH'],Z(nf(r.Pin/1e3)+' kW')],[['Runner work w','रनर का कार्य w'],Z(nf(r.W)+' J/kg')],[['Hydraulic efficiency w/gH','हाइड्रोलिक दक्षता w/gH'],Y(nf(r.etah*100)+' %')],[['Runner torque','रनर टॉर्क'],Z(nf(r.T)+' N·m')],[['Water arrives at','पानी के आने का कोण'],Z(nf(r.bf)+'°')],[['Speed ratio U1/√(2gH)','गति अनुपात U1/√(2gH)'],nf(r.U1/Math.sqrt(2*r.gh))],[['Runaway speed','रनअवे गति'],r.run?nf(r.run)+' rpm':'–']]);
+ const lk=r.Pin-RHO*G*r.Qr*q.H,en=bad?[]:[[['Shaft power','शाफ्ट शक्ति'],r.Ps],[['Mechanical loss','यांत्रिक हानि'],r.Pr-r.Ps],[['Leaves with the water','पानी के साथ निकली ऊर्जा'],RHO*r.Qr*r.exit],[['Shock at the inlet','इनलेट पर शॉक'],RHO*r.Qr*r.shock],[['Friction','घर्षण'],RHO*r.Qr*r.fr],[['Leakage','रिसाव'],lk]],sum=en.reduce((a,x)=>a+x[1],0);
+ const mix=k=>`color-mix(in oklab,var(--s1) ${k}%,var(--band))`,cl=['var(--s2)','var(--s1)',mix(75),'var(--s3)',mix(48),mix(25)];
+ $('enp').textContent=t(bad?['No energy split is shown because the turbine gives no power at this setting.','इस सेटिंग पर टरबाइन शक्ति नहीं देती, इसलिए ऊर्जा का बँटवारा नहीं दिखाया गया है।']:['Share of the hydraulic power ρgQH.','हाइड्रोलिक शक्ति ρgQH का हिस्सा।']);
+ $('en').style.display=$('enl').style.display=bad?'none':'';$('en').innerHTML=en.map((x,i)=>`<i style="flex:${x[1]/sum} 0 0;background:${cl[i]}"></i>`).join('');$('en').setAttribute('aria-label',en.map(x=>t(x[0])+' '+nf(x[1]/sum*100)+' %').join(', '));
+ $('enl').innerHTML=en.map((x,i)=>`<div><dt><i style="background:${cl[i]}"></i>${t(x[0])}</dt><dd>${nf(x[1]/sum*100)} %</dd></div>`).join('');
+
+ r.tri=[[['Inlet triangle','इनलेट त्रिभुज'],{U:r.U1,Vw:r.Vw1,Vf:r.Vf1},'₁'],[['Outlet triangle','आउटलेट त्रिभुज'],{U:r.U2,Vw:go?r.Vw2:0,Vf:r.Vf2},'₂']];
+ $('tri').innerHTML=r.tri.map(x=>`<div><h3>${t(x[0])}</h3><canvas role="img" aria-label="${t(x[0])}"></canvas><p class="note"></p></div>`).join('');drawTri();
+
+ /* curves */
+ const cs=$('cs');cs.innerHTML='';const xs=[],s=SL.find(x=>x.k==ax),top=ax=='N'?Math.max(r.run?Math.min(3000,r.run*1.02):1500,q.N):s.mx,lo=s.mn,rs=[];
+ for(let i=0;i<=60;i++){const x=lo+(top-lo)*i/60,z=sol({...q,[ax]:x});xs.push(x);rs.push(z)}
+ const g=z=>z.flow&&z.geo,pw=z=>g(z)&&z.W>=-z.gh*.001,A=AX[ax],one=(n,f,ok,v,m)=>chart(cs,{t:n,xl:A.xl,s:[{n,x:xs,y:rs.map(z=>ok(z)?f(z):null),c:'var(--s1)'}],m:m&&[q[ax],v]});
+ if(!r.geo)cs.innerHTML=`<p>${t(['These curves appear once the outlet diameter is smaller than the inlet diameter.','आउटलेट व्यास इनलेट व्यास से छोटा होने पर ये वक्र दिखेंगे।'])}</p>`;else{
+ one(['Overall efficiency (%)','कुल दक्षता (%)'],z=>Math.max(0,z.eta*100),pw,Math.max(0,r.eta*100),pw(r));
+ one(['Shaft power (kW)','शाफ्ट शक्ति (kW)'],z=>Math.max(0,z.Ps/1e3),pw,Math.max(0,r.Ps/1e3),pw(r));
+ one(['Discharge (m³/s)','डिस्चार्ज (m³/s)'],z=>z.Q,g,r.Q,g(r));
+ one(['Runner torque (N·m)','रनर टॉर्क (N·m)'],z=>Math.max(0,z.T),pw,Math.max(0,r.T),pw(r))}
+ charts.forEach(f=>f());
+
+ /* worked steps */
+ const n=nf,L=[[['Blade speeds','ब्लेड गति'],`U1 = πD1N/60 = π × ${n(q.D1)} × ${q.N} / 60 = ${n(r.U1)} m/s\nU2 = πD2N/60 = π × ${n(q.D2)} × ${q.N} / 60 = ${n(r.U2)} m/s`]];
+ if(go)L.push([['Discharge, from the energy balance','ऊर्जा संतुलन से डिस्चार्ज'],`gH(1 − friction) = w + (1 − recovery)·V2²/2 + shock\n${n(r.gh-r.fr)} = ${n(r.W)} + ${n(r.exit)} + ${n(r.shock)} J/kg\n→ Vf1 = ${n(r.Vf1)} m/s`],
+ [['Flow through the runner','रनर से प्रवाह'],`Qr = πD1B1·Vf1 = π × ${n(q.D1)} × ${n(q.B1)} × ${n(r.Vf1)} = ${n(r.Qr)} m³/s\nQ = Qr/(1 − leakage) = ${n(r.Q)} m³/s`],
+ [['Inlet triangle','इनलेट त्रिभुज'],`Vw1 = Vf1/tan α1 = ${n(r.Vf1)} / tan ${q.a1}° = ${n(r.Vw1)} m/s\nV1 = √(Vw1² + Vf1²) = ${n(r.V1)} m/s\nVr1 = √((Vw1 − U1)² + Vf1²) = ${n(r.Vr1)} m/s`],
+ [['Shock at the inlet','इनलेट पर शॉक'],`Δ = Vw1 − U1 − Vf1/tan β1 = ${n(r.sh)} m/s\nshock = Δ²/2 = ${n(r.shock)} J/kg`],
+ [['Outlet triangle','आउटलेट त्रिभुज'],`Vf2 = Qr/(πD2B2) = ${n(r.Vf2)} m/s\nVw2 = U2 − Vf2/tan β2 = ${n(r.U2)} − ${n(r.Vf2)}/tan ${q.b2}° = ${n(r.Vw2)} m/s\nV2 = √(Vw2² + Vf2²) = ${n(r.V2)} m/s`],
+ [['Euler work','ऑयलर कार्य'],`w = U1·Vw1 − U2·Vw2\n  = ${n(r.U1)} × ${n(r.Vw1)} − ${n(r.U2)} × (${n(r.Vw2)}) = ${n(r.W)} J/kg`]);
+ if(r.ok)L.push([['Power and efficiency','शक्ति और दक्षता'],`Runner power = ρ·Qr·w = ${n(r.Pr/1e3)} kW\nShaft power = ${n(r.Pr/1e3)} × (1 − ${q.lm}/100) = ${n(r.Ps/1e3)} kW\nη = shaft power/(ρgQH) = ${n(r.Ps/1e3)}/${n(r.Pin/1e3)} = ${n(r.eta*100)} %`]);
+ $('st').innerHTML=L.map(x=>`<li><b>${t(x[0])}</b>${x[1].split('\n').map(y=>`<code>${y}</code>`).join('')}</li>`).join('');table()}
+
+const TH=[`<p>A Francis turbine is an inward flow reaction turbine. The guide vanes give the water a whirl, the runner takes that whirl out, and the change drives the shaft. Euler equation: <code>w = U1·Vw1 − U2·Vw2</code>.</p><p><b>Why discharge is a result here:</b> once the head, speed, vane opening and blades are fixed, the turbine itself decides how much water passes. Q cannot be chosen separately. The lab finds the flow at which the energy balance closes: <code>gH(1 − friction) = w + (1 − recovery)·V2²/2 + shock</code>.</p><p><b>Best efficiency</b> is close to the point where the water meets the blade without shock and leaves with little whirl (Vw2 near 0).</p><p><b>Angles:</b> α1 is measured between V1 and U1. β1 and β2 are measured between Vr and the blade direction, so β1 below 90° means Vw1 is larger than U1.</p><p><b>Assumptions in this model:</b> steady flow, water density 1000 kg/m³, water leaves exactly along the blade, and blade thickness is ignored. Friction is a fixed share of the head, and the shock loss is taken as half the square of the sudden change in whirl. Both flow areas are taken as πDB. Cavitation is not modelled. Efficiencies are therefore for comparison and learning, not for design.</p><p>Specific speed <code>Ns = N√P / H^1.25</code> with N in rpm, P in kW and H in m. <b>Check ranges and sign conventions against your prescribed textbook.</b></p>`,
+`<p>फ्रांसिस टरबाइन अंतर्मुखी प्रवाह वाली रिएक्शन टरबाइन है। गाइड वेन पानी को घुमाव (व्हर्ल) देते हैं, रनर वह घुमाव ले लेता है, और इसी बदलाव से शाफ्ट घूमता है। ऑयलर समीकरण: <code>w = U1·Vw1 − U2·Vw2</code>।</p><p><b>यहाँ डिस्चार्ज परिणाम क्यों है:</b> हेड, गति, वेन का खुलना और ब्लेड तय होने पर कितना पानी जाएगा, यह टरबाइन स्वयं तय करती है। Q अलग से नहीं चुना जा सकता। लैब वह प्रवाह खोजती है जिस पर ऊर्जा संतुलन पूरा होता है: <code>gH(1 − घर्षण) = w + (1 − वापसी)·V2²/2 + शॉक</code>।</p><p><b>सर्वोत्तम दक्षता</b> उस बिंदु के पास मिलती है जहाँ पानी बिना शॉक के ब्लेड पर आता है और बहुत कम व्हर्ल के साथ निकलता है (Vw2 लगभग 0)।</p><p><b>कोण:</b> α1, V1 और U1 के बीच का कोण है। β1 और β2, Vr और ब्लेड की गति की दिशा के बीच के कोण हैं, इसलिए β1 के 90° से कम होने का अर्थ है कि Vw1, U1 से अधिक है।</p><p><b>इस मॉडल की मान्यताएँ:</b> स्थायी प्रवाह, पानी का घनत्व 1000 kg/m³, पानी ठीक ब्लेड की दिशा में निकलता है, और ब्लेड की मोटाई नहीं ली गई। घर्षण हेड का निश्चित हिस्सा है, और शॉक हानि व्हर्ल के अचानक बदलाव के वर्ग की आधी मानी है। दोनों प्रवाह क्षेत्रफल πDB लिए हैं। कैविटेशन शामिल नहीं है। इसलिए दक्षता के मान तुलना और सीखने के लिए हैं, डिज़ाइन के लिए नहीं।</p><p>विशिष्ट गति <code>Ns = N√P / H^1.25</code>, जहाँ N rpm में, P kW में और H m में है। <b>सीमाएँ और चिह्न अपनी निर्धारित पुस्तक से मिला लें।</b></p>`];
+const save=()=>{try{localStorage.setItem('ftl1',JSON.stringify({p,hi,nb,ax}))}catch(e){}};
+function upd(){R0=calc(p);fill();save()}
+function sync(){SL.forEach(s=>{$('i_'+s.k).value=p[s.k];$('n_'+s.k).value=(+p[s.k]).toFixed(dp(s))})}
+function segs(){$('ax').innerHTML=Object.keys(AX).map(k=>`<button data-k="${k}" aria-pressed="${k==ax}">${t(AX[k].n)}</button>`).join('');$('hl').innerHTML=['U','V','Vr','Vf'].map(k=>`<button data-k="${k}" aria-pressed="${k==HL}">${k}</button>`).join('')}
+function build(){document.documentElement.lang=hi?'hi':'en';document.title=t(T.title);document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(T[e.dataset.t]));
+ $('lang').textContent=hi?'English':'हिंदी';$('lang').lang=hi?'en':'hi';$('play').textContent=t(playing?T.pause:T.play);$('cv').setAttribute('aria-label',t(['Animated Francis turbine seen along the shaft','शाफ्ट की दिशा से दिखती फ्रांसिस टरबाइन का एनिमेशन']));
+ $('ctl').innerHTML=GR.map((g,i)=>{const b=SL.filter(s=>s.g==i).map(s=>`<div class="sl"><label for="i_${s.k}">${t(s.l)}</label><span><input type="number" id="n_${s.k}" aria-label="${t(s.l)}" min="${s.mn}" max="${s.mx}" step="${s.st}"><i>${t(s.u)}</i></span><input type="range" id="i_${s.k}" min="${s.mn}" max="${s.mx}" step="${s.st}"></div>`).join('');return i?`<details data-g="${i}"${open[i]?' open':''}><summary>${t(g)}</summary>${b}</details>`:b}).join('');
+ $('ctl').querySelectorAll('details').forEach(d=>d.ontoggle=()=>open[d.dataset.g]=d.open);
+ $('try').innerHTML=X.map((x,i)=>`<button data-i="${i}"><b>${t(x[0])}</b>${t(x[1])}</button>`).join('');$('th').innerHTML=t(TH);segs();sync();upd()}
+$('ctl').addEventListener('input',e=>{const el=e.target,k=el.id.slice(2),s=SL.find(x=>x.k==k);if(!s)return;if(el.type=='number'){if(el.value===''||+el.value<s.mn||+el.value>s.mx)return;p[k]=+el.value;$('i_'+k).value=p[k]}else{p[k]=+el.value;$('n_'+k).value=p[k].toFixed(dp(s))}upd()});
+$('ctl').addEventListener('change',e=>{if(e.target.type!='number')return;const k=e.target.id.slice(2),s=SL.find(x=>x.k==k),v=e.target.value;if(v!=='')p[k]=Math.min(s.mx,Math.max(s.mn,+v));sync();upd()});
+$('try').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;p={...p,...X[b.dataset.i][2]()};sync();upd();$('stage').scrollIntoView({behavior:calm?'auto':'smooth'})});
+$('ax').addEventListener('click',e=>{if(e.target.dataset.k){ax=e.target.dataset.k;segs();fill();save();$('ax').querySelector('[aria-pressed=true]').focus({preventScroll:true})}});
+$('hl').addEventListener('click',e=>{const k=e.target.dataset.k;if(k){HL=HL==k?'':k;segs();drawTri();$('hl').querySelector(`[data-k=${k}]`).focus({preventScroll:true})}});
+$('reset').onclick=()=>{p=def();sync();upd()};$('lang').onclick=()=>{hi=!hi;build()};$('play').onclick=()=>{playing=!playing;$('play').textContent=t(playing?T.pause:T.play)};
+if(!document.fullscreenEnabled)$('full').hidden=true;$('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():$('stage').requestFullscreen()).catch(()=>{$('full').hidden=true})};
+$('rec').onclick=()=>{nb.push(reading(p));if(nb.length>200)nb.shift();table();save()};
+$('swp').onclick=()=>{for(let h=10;h<=100;h+=10){const q={...p,H:h},r=sol(q);if(r.ok)nb.push(reading(q))}nb=nb.slice(-200);table();save()};
+$('clr').onclick=()=>{nb=[];$('csvm').textContent='';table();save()};
+$('csv').onclick=async()=>{const x=[COLS.map(c=>c[0]).join(','),...nb.map(w=>w.join(','))].join('\n'),f='francis_lab_readings.csv',m=$('csvm');m.textContent='';
+ if(window.claude&&window.claude.use){try{const d=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(r,3000,null))]);if(d){await d.save({filename:f,data:new Blob(['\ufeff'+x],{type:'text/csv'})});return}}catch(e){if(e&&e.code=='declined')return}
+  try{await navigator.clipboard.writeText(x.replace(/,/g,'\t'));m.textContent=t(T.copied)}catch(e){m.textContent=t(T.failed)}return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+x],{type:'text/csv'}));a.download=f;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+let rz;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{charts.forEach(f=>f());drawTri()})});ro.observe($('tri'));
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',drawTri);new MutationObserver(drawTri).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+try{const s=JSON.parse(localStorage.getItem('ftl1')||'null');if(s){hi=!!s.hi;if(AX[s.ax])ax=s.ax;if(Array.isArray(s.nb))nb=s.nb.filter(w=>Array.isArray(w)&&w.length==COLS.length&&w.every(Number.isFinite));for(const q of SL){const v=s.p&&s.p[q.k];if(Number.isFinite(v)&&v>=q.mn&&v<=q.mx)p[q.k]=v}}else hi=!!(JSON.parse(localStorage.getItem('hms1')||'{}').hi)}catch(e){}
+build();requestAnimationFrame(anim);document.fonts&&document.fonts.ready.then(drawTri);
+}</script></body></html>
